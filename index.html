@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jasenon · 站点导航</title>
-<meta name="description" content="Jasenon 的站点导航门户，一站直达博客、MD3 演示、星河圣诞树、麻薯蛙与 GitHub。">
+<meta name="description" content="Jasenon 的站点导航门户，一站直达博客、星河圣诞树与 GitHub。">
 <link rel="icon" href="logo.png">
 <style>
   @font-face{
@@ -33,18 +33,10 @@
   --c-blog-on-accent:#fff7f8;
   --c-blog-container:#fdbce1;
   --c-blog-on-container:#653654;
-  --c-md3-accent:#46608a;
-  --c-md3-on-accent:#f8f8ff;
-  --c-md3-container:#b3cdfe;
-  --c-md3-on-container:#29446d;
   --c-tree-accent:#286a56;
   --c-tree-on-accent:#e5fff2;
   --c-tree-container:#aef0d6;
   --c-tree-on-container:#175c49;
-  --c-mochi-accent:#8c4e43;
-  --c-mochi-on-accent:#fff7f6;
-  --c-mochi-container:#faaa9d;
-  --c-mochi-on-container:#602b22;
   --c-github-accent:#685b61;
   --c-github-on-accent:#fff5f8;
   --c-github-container:#f0dee5;
@@ -71,18 +63,10 @@
   --c-blog-on-accent:#5a344b;
   --c-blog-container:#6e465e;
   --c-blog-on-container:#ffd9ec;
-  --c-md3-accent:#b4c7ed;
-  --c-md3-on-accent:#2d4160;
-  --c-md3-container:#405373;
-  --c-md3-on-container:#d7e3ff;
   --c-tree-accent:#a0d1bd;
   --c-tree-on-accent:#184839;
   --c-tree-container:#2c5b4b;
   --c-tree-on-container:#bceed9;
-  --c-mochi-accent:#f9b6ab;
-  --c-mochi-on-accent:#61342c;
-  --c-mochi-container:#76453d;
-  --c-mochi-on-container:#ffdbd5;
   --c-github-accent:#d3c2c9;
   --c-github-on-accent:#493d43;
   --c-github-container:#4f4349;
@@ -109,18 +93,10 @@
   --c-blog-on-accent:#fff7f8;
   --c-blog-container:#fdbce1;
   --c-blog-on-container:#653654;
-  --c-md3-accent:#46608a;
-  --c-md3-on-accent:#f8f8ff;
-  --c-md3-container:#b3cdfe;
-  --c-md3-on-container:#29446d;
   --c-tree-accent:#286a56;
   --c-tree-on-accent:#e5fff2;
   --c-tree-container:#aef0d6;
   --c-tree-on-container:#175c49;
-  --c-mochi-accent:#8c4e43;
-  --c-mochi-on-accent:#fff7f6;
-  --c-mochi-container:#faaa9d;
-  --c-mochi-on-container:#602b22;
   --c-github-accent:#685b61;
   --c-github-on-accent:#fff5f8;
   --c-github-container:#f0dee5;
@@ -146,18 +122,10 @@
   --c-blog-on-accent:#5a344b;
   --c-blog-container:#6e465e;
   --c-blog-on-container:#ffd9ec;
-  --c-md3-accent:#b4c7ed;
-  --c-md3-on-accent:#2d4160;
-  --c-md3-container:#405373;
-  --c-md3-on-container:#d7e3ff;
   --c-tree-accent:#a0d1bd;
   --c-tree-on-accent:#184839;
   --c-tree-container:#2c5b4b;
   --c-tree-on-container:#bceed9;
-  --c-mochi-accent:#f9b6ab;
-  --c-mochi-on-accent:#61342c;
-  --c-mochi-container:#76453d;
-  --c-mochi-on-container:#ffdbd5;
   --c-github-accent:#d3c2c9;
   --c-github-on-accent:#493d43;
   --c-github-container:#4f4349;
@@ -278,9 +246,7 @@
 
   /* 各站点配色（由主题色相派生） */
   .card-blog{--accent:var(--c-blog-accent);--on-accent:var(--c-blog-on-accent);--container:var(--c-blog-container);--on-container:var(--c-blog-on-container)}
-  .card-md3{--accent:var(--c-md3-accent);--on-accent:var(--c-md3-on-accent);--container:var(--c-md3-container);--on-container:var(--c-md3-on-container)}
   .card-tree{--accent:var(--c-tree-accent);--on-accent:var(--c-tree-on-accent);--container:var(--c-tree-container);--on-container:var(--c-tree-on-container)}
-  .card-mochi{--accent:var(--c-mochi-accent);--on-accent:var(--c-mochi-on-accent);--container:var(--c-mochi-container);--on-container:var(--c-mochi-on-container)}
   .card-github{--accent:var(--c-github-accent);--on-accent:var(--c-github-on-accent);--container:var(--c-github-container);--on-container:var(--c-github-on-container)}
 
   footer{text-align:center;padding:18px 0 34px;font-size:12.5px;color:var(--on-surface-variant)}
@@ -421,17 +387,6 @@
           </div>
         </a>
 
-        <a class="card card-md3" href="https://md3.jasenon.top/">
-          <div class="card-top">
-            <div class="icon">M</div>
-            <div class="go">↗</div>
-          </div>
-          <div class="card-body">
-            <h3><span class="name">MD3 演示</span> <span class="tag">Material 3</span></h3>
-            <p>Material 3 Expressive 风格的静态主题演示。</p>
-          </div>
-        </a>
-
         <a class="card card-tree" href="https://tree.jasenon.top/">
           <div class="card-top">
             <div class="icon">星</div>
@@ -440,17 +395,6 @@
           <div class="card-body">
             <h3><span class="name">星河圣诞树</span> <span class="tag">WebGL</span></h3>
             <p>会发光的 3D 星河圣诞树，可旋转互动。</p>
-          </div>
-        </a>
-
-        <a class="card card-mochi" href="https://mochi.jasenon.top/">
-          <div class="card-top">
-            <div class="icon">蛙</div>
-            <div class="go">↗</div>
-          </div>
-          <div class="card-body">
-            <h3><span class="name">麻薯蛙</span> <span class="tag">Fun</span></h3>
-            <p>软乎乎的麻薯蛙互动小站。</p>
           </div>
         </a>
 
@@ -537,7 +481,7 @@
       ["monochrome", "Monochrome"], ["neutral", "Neutral"], ["fidelity", "Fidelity"],
     ];
     // 各站点相对主色相的偏移：拖动滑块时整套配色一起转，站点之间仍可区分
-    const CARD_OFFSETS = { blog: 0, md3: -83, tree: -173, mochi: 43 };
+    const CARD_OFFSETS = { blog: 0, tree: -173 };
     const PAGE_ROLES = ["primary","onPrimary","primaryContainer","onPrimaryContainer","secondary","onSecondaryContainer","secondaryContainer","tertiary","tertiaryContainer","surface","surfaceContainerLowest","surfaceContainerLow","onSurface","onSurfaceVariant","outlineVariant"];
     const kebab = (s) => s.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 
