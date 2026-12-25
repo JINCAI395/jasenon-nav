@@ -158,15 +158,15 @@
   .blog{
     grid-row:span 2;justify-content:flex-start;gap:24px;padding:32px 36px;
     background:linear-gradient(115deg,color-mix(in oklab,var(--secondary-container) 78%,var(--surface)),color-mix(in oklab,var(--primary-container) 85%,var(--surface)));
-    --horizon:#ffdfba;--water:#ffcaaf;--back:#f5aea2;--ridge:#df8696;--mid:#b46182;--bank:#854968;--front:#502e51;
+    --rose:#bc6784;--stem:#763e60;--table:#b7647c;--ink:#35253d;
   }
   .blog .card-top>svg{width:42px;height:42px}
   .blog .copy h3{font-size:36px}
   .blog .copy p{font-size:16px}
-  .landscape,.pixels,.constellation{position:absolute;pointer-events:none;transition:transform .65s cubic-bezier(.22,.75,.35,1)}
-  .landscape{bottom:0;left:0;width:100%;height:auto;transform-origin:center bottom;filter:var(--scene-filter,none)}
+  .journal,.pixels,.constellation{position:absolute;pointer-events:none;transition:transform .65s cubic-bezier(.22,.75,.35,1)}
+  .journal{bottom:0;left:0;width:100%;height:auto;transform-origin:center bottom;filter:var(--scene-filter,none)}
   .force-dark .blog{
-    --horizon:#b76584;--water:#d9878e;--back:#a65680;--ridge:#773f69;--mid:#542c52;--bank:#3e2040;--front:#27162e;
+    --rose:#ac637d;--stem:#67365b;--table:#713755;--ink:#21192d;
   }
   .tree{
     background:radial-gradient(ellipse at 72% 90%,#83528b77,transparent 58%),linear-gradient(120deg,#302240,color-mix(in oklab,var(--tertiary) 42%,#392753));
@@ -184,7 +184,7 @@
   @media (hover:hover){
     .card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #38183d1c}
     .card:hover .go{transform:rotate(45deg);border-radius:14px}
-    .card:hover .landscape{transform:scale(1.045)}
+    .card:hover .journal{transform:scale(1.025)}
     .card:hover .constellation{transform:scale(1.07)}
     .card:hover .pixels{transform:rotate(-7deg) translateY(-5%)}
   }
@@ -325,12 +325,15 @@
     .pixels{width:52%;bottom:-9%}
     .copy h3{font-size:22px}
     .copy p{font-size:13px;margin-top:4px}
-    .birds{transform:translate(42px,-6px)}
     footer{padding:0 0 20px}
   }
   @media (max-width:360px){
     .blog{min-height:266px}
-    .birds{transform:translate(84px,-20px)}
+  }
+  @media (max-width:410px){
+    .moonlight .crescent{transform:translate(79px,-18px)}
+    .moonlight circle:nth-of-type(2){display:none}
+    .moonlight use:first-of-type{transform:translate(424px,26px) scale(.65)}
     .copy p{font-size:12px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -393,89 +396,115 @@
 
       <div class="grid">
         <a class="card blog" href="https://blog.jasenon.top/">
-          <svg class="landscape" viewBox="0 0 600 310" fill="none" aria-hidden="true">
+          <svg class="journal" viewBox="0 0 600 330" fill="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
             <defs>
-              <linearGradient id="sky" x2="0" y2="1">
-                <stop stop-color="var(--horizon)" stop-opacity="0"/>
-                <stop offset=".56" stop-color="var(--horizon)"/>
+              <linearGradient id="desk" x2="0" y2="1">
+                <stop stop-color="var(--rose)" stop-opacity="0"/>
+                <stop offset="1" stop-color="var(--rose)" stop-opacity=".56"/>
               </linearGradient>
-              <linearGradient id="lake" x2=".1" y2="1">
-                <stop stop-color="var(--water)"/>
-                <stop offset="1" stop-color="var(--ridge)"/>
+              <linearGradient id="paper">
+                <stop stop-color="#fff3d7"/><stop offset=".69" stop-color="#fffae9"/>
+                <stop offset="1" stop-color="#dfb6a8"/>
               </linearGradient>
-              <linearGradient id="beam" x2="0" y2="1">
-                <stop stop-color="#fff5cc"/><stop offset="1" stop-color="#fff5cc" stop-opacity="0"/>
+              <linearGradient id="fold">
+                <stop stop-color="#e2b4a1"/><stop offset=".14" stop-color="#fff2d4"/>
+                <stop offset=".85" stop-color="#fff7df"/><stop offset="1" stop-color="#ffdfbf"/>
               </linearGradient>
-              <g id="pine">
-                <path fill="currentColor" d="M-1 0v-8h-13l7-12h-5l8-13h-4l8-18 8 18H4l8 13H7l7 12H1v8z"/>
+              <pattern id="grain" width="110" height="110" patternUnits="userSpaceOnUse">
+                <rect width="110" height="110" filter="url(#fibres)"/>
+              </pattern>
+              <filter id="fibres" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/>
+                <feColorMatrix type="saturate" values="0"/>
+              </filter>
+              <path id="leaf" d="M0 0Q-9-18 6-41Q14-14 0 0Z" fill="currentColor"/>
+              <g id="bloom">
+                <path fill="currentColor" d="M0 0C-31-4-19-21-4-8C-15-35 9-33 5-9C22-32 33-12 9-5C40-8 36 13 7 3C26 19 12 29 3 8C6 29-16 29-5 5C-25 25-32 5 0 0Z"/>
+                <circle r="6.4" fill="#e8994d"/><circle r="3.5" fill="#833d53"/>
               </g>
-              <g id="grove">
-                <use href="#pine" transform="translate(0 0) scale(.75)"/>
-                <use href="#pine" transform="translate(14 2) scale(1.15)"/>
-                <use href="#pine" transform="translate(27 1) scale(.9)"/>
-                <use href="#pine" transform="translate(40 0) scale(.6)"/>
+              <g id="sprig">
+                <path d="M0 0Q2-67-30-132" stroke="currentColor" stroke-width="2.4"/>
+                <use href="#leaf" transform="translate(-2 -35) rotate(-65) scale(1.25)"/>
+                <use href="#leaf" transform="translate(-6 -61) rotate(24) scale(1.15)"/>
+                <use href="#leaf" transform="translate(-13 -83) rotate(-68) scale(.88)"/>
+                <use href="#leaf" transform="translate(-20 -109) rotate(9) scale(.73)"/>
+                <use href="#leaf" transform="translate(-28 -128) rotate(-39) scale(.92)"/>
               </g>
-              <path id="bird" d="M-9 -2Q-2 -2 0 3Q3 -4 9 -5" stroke="var(--front)" stroke-linecap="round" stroke-width="2"/>
             </defs>
-            <path fill="url(#sky)" d="M0 0h600v220H0z"/>
-            <g class="sun">
-              <circle cx="420" cy="110" r="84" fill="#fff9cf" opacity=".13"/>
-              <circle cx="420" cy="110" r="62" fill="#fff9cf" opacity=".26"/>
-              <circle cx="420" cy="110" r="43" fill="#fff6d6"/>
-            </g>
-            <g fill="#fff8ee" opacity=".62">
-              <path d="M213 97q6-9 25-9 14-21 36-6 19-6 25 6 23-1 34 9zM455 76q7-8 34-9 13-20 33-9 28-37 61 1l17-2v19z"/>
-              <rect x="331" y="105" width="52" height="3" rx="2"/><rect x="466" y="83" width="70" height="3" rx="2"/>
-            </g>
-            <g class="birds">
-              <use href="#bird" transform="translate(314 49) rotate(-5)"/>
-              <use href="#bird" transform="translate(337 35) scale(.7)"/>
-              <use href="#bird" transform="translate(345 59) scale(.5)"/>
-            </g>
-            <path fill="var(--back)" d="M0 120L87 88 138 122 159 115 202 139 279 108 300 115 321 112 376 140 449 123 475 128 531 97 600 85V203H0Z"/>
-            <path fill="var(--ridge)" d="M0 87Q48 91 117 140T227 158L288 137 343 152 399 160Q465 150 518 126T600 91V211H0Z"/>
-            <path fill="url(#lake)" d="M0 174H600V310H0z"/>
-            <path fill="url(#beam)" opacity=".72" d="M398 174h38l8 6-47 3 34 4-2 3 19 4-45 5 22 3-33 5 59 7-14 2 25 6-75 8 48 5-48 22z"/>
-            <g stroke="#fff5da" stroke-linecap="round" opacity=".75">
-              <path d="M360 182h26m-59 8h37m13 8h22m40-14h17m-8 19h40m-177 21h42m14-5h17m44-11h35m-89 32h83M336 205h14"/>
-            </g>
-            <path fill="var(--mid)" d="M600 120q-35 0-70 24t-95 30h165zM0 115q42 3 98 21t101 26l67 1 66 12H0z"/>
-            <g color="var(--mid)">
-              <use href="#grove" transform="translate(493 161) scale(.48)"/>
-              <use href="#grove" transform="translate(512 155) scale(.78)"/>
-              <use href="#grove" transform="translate(540 149) scale(1.12)"/>
-              <use href="#pine" transform="translate(586 148) scale(1.5)"/>
-              <use href="#grove" transform="translate(229 168) scale(.35)"/>
-            </g>
-            <path fill="var(--bank)" d="M0 143Q66 163 108 179T216 197Q281 202 315 216L208 218 249 226H0Z"/>
-            <g color="var(--bank)">
-              <use href="#grove" transform="translate(29 181) scale(1.42)"/>
-              <use href="#pine" transform="translate(12 176) scale(1.98)"/>
-              <use href="#grove" transform="translate(88 191) scale(1.1)"/>
-              <use href="#grove" transform="translate(202 203) scale(.88)"/>
-              <use href="#grove" transform="translate(239 208) scale(.56)"/>
-            </g>
-            <g transform="translate(138 155)">
-              <path d="M41 14V1h7v13" fill="var(--front)"/>
-              <path d="M45 0c1-9 19-6 19-16s21-5 21-17" stroke="#fff3df" opacity=".65" stroke-width="3" stroke-linecap="round"/>
-              <path d="M0 24L19 3l20 21v22H0Z" fill="#ffdfb8"/>
-              <path d="M38 22h30v24H38z" fill="var(--mid)"/>
-              <path d="M-7 27L17 0h34l25 27H35L17 7 0 27Z" fill="var(--front)"/>
-              <path d="M13 46V29h9v17" fill="var(--bank)"/>
-              <path d="M43 31h7v8h-7zM56 31h7v8h-7z" fill="#ffea9d"/>
-            </g>
-            <path fill="var(--front)" d="M0 174Q73 195 111 224T275 269Q326 276 365 298Q443 283 499 248T600 183V310H0Z"/>
-            <g color="var(--front)">
-              <use href="#grove" transform="translate(-12 227) scale(1.45)"/>
-              <use href="#pine" transform="translate(97 244) scale(1.15)"/>
-              <use href="#pine" transform="translate(125 249) scale(.72)"/>
-              <use href="#grove" transform="translate(513 256) scale(1.44)"/>
-              <use href="#pine" transform="translate(583 233) scale(2.32)"/>
-              <use href="#grove" transform="translate(459 272) scale(.95)"/>
-            </g>
-            <path fill="var(--mid)" opacity=".48" d="M0 265Q86 230 203 284L261 310H0ZM600 255Q553 258 463 310H600Z"/>
-          </svg>
 
+            <!-- 月光与花枝 -->
+            <path fill="url(#desk)" d="M0 87h600v243H0z"/>
+            <g class="moonlight" fill="#fff5cf">
+              <path class="crescent" d="M319 24a38 38 0 1 0 33 57A37 37 0 0 1 319 24Z"/>
+              <use href="#spark" transform="translate(345 43) scale(.72)"/>
+              <use href="#spark" transform="translate(245 82) scale(.85)"/>
+              <use href="#spark" transform="translate(210 128) scale(.55)"/>
+              <use href="#spark" transform="translate(508 57) scale(1.06)"/>
+              <use href="#spark" transform="translate(558 100) scale(.62)"/>
+              <circle cx="263" cy="41" r="2.5"/><circle cx="390" cy="58" r="2.5"/><circle cx="179" cy="103" r="2"/>
+            </g>
+            <g color="var(--rose)">
+              <use href="#sprig" transform="translate(546 262) rotate(31)"/>
+              <use href="#sprig" transform="translate(539 264) rotate(55) scale(.76)"/>
+              <use href="#sprig" transform="translate(130 267) rotate(24) scale(.96)"/>
+            </g>
+            <path fill="var(--table)" d="M0 254Q119 223 270 230T600 208V330H0Z"/>
+            <path fill="var(--ink)" opacity=".24" d="M8 324Q278 259 600 281V330H8Z"/>
+
+            <!-- 睡着的猫和绕过书角的尾巴 -->
+            <path fill="var(--ink)" d="M316 197C335 148 360 82 452 81C520 80 559 119 558 178C558 228 531 251 481 257Z"/>
+            <path d="M502 143Q517 154 518 174M526 157l2 12M449 94l14 1" stroke="#987490" stroke-width="3" opacity=".55"/>
+
+            <!-- 线装手记 -->
+            <g transform="rotate(-6 291 251)">
+              <path fill="#652e4d" d="M38 290L127 178Q193 154 300 202Q394 161 461 177L540 290L530 310Q363 282 309 324L284 325Q199 283 39 311Z"/>
+              <path fill="#d69a8d" d="M50 288L121 186L296 205L460 177L528 286L522 302Q389 275 298 317Q201 271 58 300Z"/>
+              <path d="M55 292Q188 263 296 310Q392 268 523 294" stroke="#ffe5bb" stroke-width="3"/>
+              <path fill="url(#paper)" d="M46 285L117 162Q221 147 301 203L296 305Q195 254 46 285Z"/>
+              <path fill="url(#fold)" d="M301 203Q361 157 451 163L524 285Q393 257 296 305Z"/>
+              <path d="M300 204L296 303" stroke="#bc7a74" stroke-width="2"/>
+              <path fill="#b83558" d="M328 289Q341 286 353 283L376 359L357 340L344 354Z"/>
+              <path d="M343 292L351 323" stroke="#f48078" stroke-width="3"/>
+              <!-- 手写签名和笔记 -->
+              <g transform="matrix(1 .14 -.34 .85 154 176)" stroke="#855063">
+                <path stroke-width="2.8" d="M-6 14C-2 4 30-5 35 1C38 4 33 8 28 9M23 5C22 17 17 49 1 42C-13 35 13 25 37 25C29 19 24 37 32 34L39 26C34 38 44 33 50 20C46 24 58 35 44 34Q55 35 61 28C67 20 54 22 56 32Q59 38 68 25L66 34Q77 18 74 31Q74 37 82 29C85 18 93 27 86 33Q79 35 83 26Q91 33 97 25L95 34Q106 18 104 30Q104 38 117 27"/>
+                <path stroke-width="1.5" d="M23 43Q79 35 116 41"/>
+              </g>
+              <g stroke="#b88581" stroke-width="2.8" opacity=".72">
+                <path d="M117 225q16-4 30-1t37 0m9 1 26 3m10 1q17 1 36 10M107 237q42-4 57-2m8 1q47-2 93 14M99 248l21-2m10 0q59-2 84 4"/>
+                <path d="M330 256q29-12 58-12m10 0 40 2M330 267q37-14 119-9M331 278q28-9 62-10"/>
+              </g>
+            </g>
+
+            <!-- 前爪、耳朵和胡须 -->
+            <ellipse cx="393" cy="196" rx="96" ry="30" fill="#914967" opacity=".16" transform="rotate(-8 393 196)"/>
+            <path fill="var(--ink)" d="M394 165Q407 132 448 138C499 143 513 170 492 192C475 210 448 195 427 198C381 201 338 235 317 220C296 204 338 187 363 180Z"/>
+            <path d="M328 210q-6 3-6 11m15-10q-5 3-5 10M469 183q6 2 7 10" stroke="#926981" stroke-width="2.4"/>
+            <g transform="rotate(-9 382 145)">
+              <path fill="var(--ink)" d="M318 149L316 84Q317 70 329 78L365 105Q387 100 401 105L437 74Q447 66 447 80L444 148C453 220 312 215 318 149Z"/>
+              <path fill="#c67786" d="M325 90L350 109L328 123ZM436 86L413 108L435 119Z"/>
+              <path d="M345 149q11 13 22 0m29 0q11 13 22 0" stroke="#ffedd1" stroke-width="3.6"/>
+              <path d="M376 160Q381 157 387 160L381 166Z" fill="#eb9b94"/>
+              <path d="M381 165q-2 8-10 5m10-5q2 8 10 5" stroke="#edbbaf" stroke-width="2"/>
+              <path d="M339 161L294 153m44 16-45 6m133-13 51-10m-50 18 46 6" stroke="#86536b" stroke-width="2.2"/>
+              <path d="M351 165l-3 5m10-5-3 5m52-5-3 5m10-5-3 5" stroke="#da8391" stroke-width="2.5"/>
+            </g>
+            <path d="M533 166C565 273 432 246 414 286C398 319 465 319 474 291" stroke="var(--ink)" stroke-width="30"/>
+            <path d="M523 218C502 249 430 247 405 280" stroke="#946980" stroke-width="2" opacity=".5"/>
+            <g color="var(--stem)">
+              <use href="#sprig" transform="translate(73 340) rotate(-9) scale(1.18)"/>
+              <use href="#sprig" transform="translate(53 345) rotate(36) scale(.92)"/>
+              <use href="#sprig" transform="translate(546 363) rotate(30)"/>
+              <use href="#sprig" transform="translate(547 350) rotate(-10) scale(.69)"/>
+            </g>
+            <g color="#fff0cd">
+              <use href="#bloom" transform="translate(93 230) rotate(25) scale(.88)"/>
+              <use href="#bloom" transform="translate(39 260) rotate(-18) scale(.74)"/>
+              <use href="#bloom" transform="translate(556 214) rotate(23) scale(.68)"/>
+            </g>
+            <use href="#bloom" color="#eb7c71" transform="translate(516 258) rotate(-15) scale(.83)"/>
+            <rect y="1" width="600" height="329" fill="url(#grain)" opacity=".19" style="mix-blend-mode:overlay"/>
+          </svg>
           <div class="card-top">
             <svg class="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>
@@ -703,7 +732,7 @@
       const page = resolve(prefs.hue, dark, prefs.style, prefs.spec);
       for (const role of PAGE_ROLES) if (page[role]) root.setProperty("--" + kebab(role), page[role]);
 
-      // Keep the original sunset for the default theme and tint it with custom hues.
+      // Keep the journal colors for the default theme and tint it with custom hues.
       const shift = prefs.hue - DEFAULTS.hue;
       const tint = prefs.style === "monochrome" ? "grayscale(1)" : shift ? "hue-rotate(" + shift + "deg)" : "none";
       root.setProperty("--scene-filter",tint);
