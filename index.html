@@ -186,9 +186,9 @@
   .force-dark #themeToggle .ico-moon{display:none}
 
   /* 主区 */
-  main{flex:1;padding:26px 0 40px}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0 clamp(40px,10vh,110px)}
   .intro{margin-bottom:30px}
-  .intro h2{font-size:clamp(28px,5vw,40px);font-weight:750;letter-spacing:-.5px}
+  .intro h2{font-size:clamp(30px,5vw,48px);font-weight:750;letter-spacing:-.5px}
   .intro p{color:var(--on-surface-variant);margin-top:8px;font-size:15px}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -200,7 +200,7 @@
     background:color-mix(in oklab,var(--surface-container-lowest) 74%,transparent);
     backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
     border:1px solid color-mix(in oklab,var(--outline-variant) 40%,transparent);
-    border-radius:26px;padding:26px 24px 24px;min-height:196px;
+    border-radius:26px;padding:26px 24px 24px;min-height:220px;
     text-decoration:none;color:inherit;overflow:hidden;
     box-shadow:0 10px 30px rgba(30,25,45,.08),0 2px 8px rgba(30,25,45,.05);
     transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,background .3s;
@@ -329,17 +329,31 @@
   .seg button[aria-checked="true"]{background:var(--secondary-container);color:var(--on-secondary-container);font-weight:700}
   .hint{font-size:11.5px;color:var(--on-surface-variant);margin-top:10px;line-height:1.5}
 
+  .intro h2{color:var(--primary)}
+  .card-top{position:relative}
+  .card-top::before{
+    content:"";position:absolute;inset:-26px -24px -18px;pointer-events:none;
+    background:radial-gradient(ellipse at top left,color-mix(in oklab,var(--container) 52%,transparent),transparent 75%);
+    z-index:-1;
+  }
+  .card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
   @media (max-width:760px){
-    .grid{grid-template-columns:repeat(2,1fr);gap:14px}
-    .card{min-height:172px;padding:22px 18px}
+    .card-top{position:static}
+    .card-top::before{display:none}
+    .grid{grid-template-columns:1fr;gap:14px}
+    .card{min-height:118px;flex-direction:row;align-items:center;gap:18px;padding:18px 54px 18px 18px}
+    .card-body{margin:0;padding:0}
+    .go{position:absolute;right:16px;top:calc(50% - 17px)}
     .intro{margin-bottom:24px}
     .panel{right:16px;top:78px}
   }
   @media (max-width:460px){
-    .grid{grid-template-columns:1fr}
-    .card{min-height:auto;flex-direction:row;align-items:center;gap:18px;padding:18px}
-    .card-top{margin:0}
-    .card-body{margin:0;padding:0}
+    .wrap{padding:0 16px}
+    .card{min-height:108px;padding:16px;gap:12px}
+    .icon{width:46px;height:46px;border-radius:15px}
     .go{display:none}
   }
 </style>
@@ -355,7 +369,7 @@
         <div class="brand-mark">J</div>
         <div>
           <h1>Jasenon</h1>
-          <p>站点导航 · 一站抵达</p>
+          <p>个人站点导航</p>
         </div>
       </div>
       <div class="actions">
@@ -372,40 +386,40 @@
     <main>
       <div class="intro">
         <h2>去哪儿逛逛？</h2>
-        <p>点开下面的卡片，直达我的各个站点。</p>
+        <p>我是 Jasenon，在这里写生活、做实验，也分享代码。</p>
       </div>
 
       <div class="grid">
         <a class="card card-blog" href="https://blog.jasenon.top/">
           <div class="card-top">
-            <div class="icon">博</div>
-            <div class="go">↗</div>
+            <div class="icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg></div>
+            <div class="go" aria-hidden="true">↗</div>
           </div>
           <div class="card-body">
             <h3><span class="name">博客</span> <span class="tag">Blog</span></h3>
-            <p>日常、收藏与创作，记录生活的角落。</p>
+            <p>读读我的日常随笔和收藏。</p>
           </div>
         </a>
 
         <a class="card card-tree" href="https://tree.jasenon.top/">
           <div class="card-top">
-            <div class="icon">星</div>
-            <div class="go">↗</div>
+            <div class="icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L6 10H9L4 16H7L4 19H20L17 16H20L15 10H18ZM12 19V22M20 3V7M18 5H22"/></svg></div>
+            <div class="go" aria-hidden="true">↗</div>
           </div>
           <div class="card-body">
             <h3><span class="name">星河圣诞树</span> <span class="tag">WebGL</span></h3>
-            <p>会发光的 3D 星河圣诞树，可旋转互动。</p>
+            <p>拖动旋转，看看星光汇成的树。</p>
           </div>
         </a>
 
         <a class="card card-github" href="https://github.com/JINCAI395">
           <div class="card-top">
-            <div class="icon">G</div>
-            <div class="go">↗</div>
+            <div class="icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7L1 12L6 17M18 7L23 12L18 17M14 4L10 20"/></svg></div>
+            <div class="go" aria-hidden="true">↗</div>
           </div>
           <div class="card-body">
             <h3><span class="name">GitHub</span> <span class="tag">Code</span></h3>
-            <p>代码仓库与开源项目。</p>
+            <p>浏览我的开源项目和源代码。</p>
           </div>
         </a>
       </div>
