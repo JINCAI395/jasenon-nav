@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · 找不到这一页 | Jasenon</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/cat.svg" type="image/svg+xml">
+<script>
+  try {
+    const mode = localStorage.getItem("navTheme") || "clock";
+    const hour = new Date().getHours();
+    const dark = mode === "clock" ? hour < 6 || hour >= 20 :
+      mode === "auto" ? matchMedia("(prefers-color-scheme: dark)").matches : mode === "dark";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  } catch {}
+</script>
+<style>
+  @font-face{font-family:Zen;src:url(/zen.woff2) format("woff2");font-display:swap}
+  :root{
+    color-scheme:light dark;
+    --paper:light-dark(#fff8f6,#171220);
+    --ink:light-dark(#412d41,#fff1f6);
+    --muted:light-dark(#715967,#d5bdcd);
+    --accent:light-dark(#814764,#f1b4d3);
+    --rose:light-dark(#ffcdda,#56304c);
+    --lilac:light-dark(#e6d8ff,#392959)
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font:16px/1.65 Zen,system-ui,sans-serif;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;min-height:100svh;
+    background:radial-gradient(ellipse at 9% 7%,var(--rose),transparent 54%),
+      radial-gradient(ellipse at 90% 92%,var(--lilac),transparent 58%),var(--paper);
+  }
+  header{width:min(100%,1120px);padding:clamp(20px,4vw,36px)}
+  a{display:inline-flex;align-items:center;text-decoration:none;gap:10px;color:inherit;font-weight:bold}
+  header a{font-size:22px;letter-spacing:-.03em}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+  main{text-align:center;padding:20px 16px clamp(64px,13vh,132px);margin:auto;width:100%}
+  .scene{display:block;width:min(100%,550px);margin:auto;color:var(--accent)}
+  h1{font-size:clamp(23px,4.2vw,38px);line-height:1.35;margin:24px auto 10px;letter-spacing:-.03em}
+  p{font-size:clamp(14px,2vw,16px);margin:0 auto 28px;color:var(--muted);text-wrap:balance}
+  .home{background:var(--accent);color:var(--paper);padding:13px 26px;border-radius:28px;box-shadow:0 9px 24px #4e1f4320}
+  @media (prefers-reduced-motion:no-preference){
+    .home{transition:transform .3s cubic-bezier(.2,.9,.35,1.5),border-radius .3s}
+    .home:hover{transform:translateY(-3px);border-radius:16px}
+    .home:active{transform:scale(.97)}
+    .stars{animation:twinkle 3.6s ease-in-out infinite alternate}
+    @keyframes twinkle{to{opacity:.5}}
+  }
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/cat.svg" width="44" height="44" alt="">Jasenon</a></header>
+<main>
+  <svg class="scene" viewBox="0 0 624 280" role="img" aria-label="404，一只黑猫坐在零字形的窗边看月亮">
+    <defs>
+      <linearGradient id="sky" x2=".3" y2="1">
+        <stop stop-color="#382544"/><stop offset=".55" stop-color="#81557d"/><stop offset="1" stop-color="#ffb8ac"/>
+      </linearGradient>
+      <rect id="window" x="202" y="10" width="220" height="243" rx="110"/>
+      <clipPath id="glass"><use href="#window"/></clipPath>
+      <path id="four" fill="none" stroke="currentColor" stroke-width="39" stroke-linecap="round" stroke-linejoin="round" d="M94 44L26 172H161M131 102V223"/>
+      <path id="star" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
+    </defs>
+    <use href="#four"/><use href="#four" x="437"/>
+    <use href="#window" fill="url(#sky)"/>
+    <g clip-path="url(#glass)">
+      <circle cx="333" cy="78" r="55" fill="#fff4c8" opacity=".07"/>
+      <path d="M337 45A35 35 0 1 0 365 98A37 37 0 0 1 337 45" fill="#ffefbe"/>
+      <g class="stars" fill="#fff0c9">
+        <use href="#star" x="260" y="88"/><use href="#star" x="372" y="132"/>
+        <use href="#star" x="349" y="69"/><circle cx="382" cy="85" r="3"/>
+        <circle cx="280" cy="54" r="2"/><circle cx="230" cy="126" r="2"/>
+        <circle cx="396" cy="150" r="2"/><circle cx="318" cy="130" r="2"/>
+      </g>
+      <path fill="#ab6486" d="M200 183L244 152L280 181 335 165 370 181 425 145V260H200Z"/>
+      <path fill="#6b4468" d="M200 175Q285 195 318 186L425 173V260H200Z"/>
+      <path fill="#36243f" d="M199 221Q305 199 421 217V260H199Z"/>
+    </g>
+    <use href="#window" fill="none" stroke="currentColor" stroke-width="7" opacity=".48"/>
+    <g fill="#291b35">
+      <path d="M269 217Q268 182 282 172Q266 165 268 144L267 121Q267 116 272 119L288 133Q301 128 312 132L327 117Q331 113 331 120L332 147Q332 167 317 172Q337 194 334 217Z"/>
+      <path d="M270 217Q323 193 334 217C354 236 315 263 355 268C381 271 391 251 383 243" fill="none" stroke="#291b35" stroke-width="15" stroke-linecap="round"/>
+      <path d="M277 165l-24-4m25 10-20 3m64-10 23-4m-24 10 20 2" fill="none" stroke="#291b35" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path d="M279 176Q301 183 321 174" fill="none" stroke="#fa9989" stroke-width="5"/>
+    <circle cx="316" cy="180" r="5" fill="#ffe2a0"/>
+    <g fill="currentColor"><use href="#star" x="162" y="45"/><use href="#star" x="457" y="22"/></g>
+  </svg>
+  <h1>这一页，被猫藏起来了。</h1>
+  <p>找不到你要的页面，可能是地址写错了，或页面已经移走。</p>
+  <a class="home" href="/">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    回到首页
+  </a>
+</main>
+</body>
+</html>
