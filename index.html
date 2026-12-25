@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jasenon · 站点导航</title>
 <meta name="description" content="Jasenon 的站点导航门户，一站直达博客、星河圣诞树与 GitHub。">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="cat.svg" type="image/svg+xml">
 <style>
   @font-face{
     font-family:"Zen";
     src:url("zen.woff2") format("woff2");
     font-display:swap;
   }
-  :root{color-scheme:light dark}
+  :root{color-scheme:light dark;--spring:cubic-bezier(.2,.93,.32,1.34)}
   :root{
   --primary:#824f6e;
   --on-primary:#fff7f8;
@@ -97,9 +97,9 @@
   /* 背景光晕：跟随主题色 */
   .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   .aurora span{position:absolute;border-radius:50%;filter:blur(95px);opacity:.34;transition:background .4s}
-  .aurora .a1{width:46vw;height:46vw;min-width:320px;min-height:320px;top:-14vw;left:-10vw;background:var(--primary-container)}
-  .aurora .a2{width:40vw;height:40vw;min-width:280px;min-height:280px;top:8vh;right:-12vw;background:var(--tertiary-container)}
-  .aurora .a3{width:38vw;height:38vw;min-width:260px;min-height:260px;bottom:-16vw;left:26vw;background:var(--secondary-container)}
+  .aurora .a1{width:46vw;height:46vw;min-width:320px;min-height:320px;top:-14vw;left:-10vw;background:var(--glow-a,var(--primary-container))}
+  .aurora .a2{width:40vw;height:40vw;min-width:280px;min-height:280px;top:8vh;right:-12vw;background:var(--glow-b,var(--tertiary-container))}
+  .aurora .a3{width:38vw;height:38vw;min-width:260px;min-height:260px;bottom:-16vw;left:26vw;background:var(--glow-c,var(--secondary-container))}
   .force-dark .aurora span{opacity:.2}
 
   .wrap{
@@ -110,7 +110,7 @@
   header,.card-top,.intro{justify-content:space-between}
   header{padding:32px 0 18px}
   .brand{gap:11px}
-  .brand-mark{width:45px;height:45px;color:var(--primary);transition:transform .4s}
+  .brand-mark{width:45px;height:45px;color:var(--primary-container);transition:transform .4s}
   .brand:hover .brand-mark{transform:rotate(-15deg)}
   .brand h1{font-size:23px;letter-spacing:-.6px}
   .actions,.go{
@@ -120,7 +120,7 @@
   }
   .force-dark :is(.actions,.go){border-color:#ffffff24}
   .actions{padding:4px;gap:4px}
-  .icon-btn,.go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:transform .3s,background .25s,border-radius .3s}
+  .icon-btn,.go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:transform .4s var(--spring),background .25s,border-radius .4s var(--spring)}
   .icon-btn{background:none;cursor:pointer;border:none;color:var(--on-surface)}
   .icon-btn:hover,.icon-btn[aria-expanded="true"]{background:var(--primary-container);color:var(--on-primary-container);border-radius:16px}
   .icon-btn:active{transform:scale(.9)}
@@ -145,7 +145,7 @@
     overflow:hidden;text-decoration:none;isolation:isolate;padding:26px 30px 28px;
     border-radius:36px;color:var(--on-surface);
     box-shadow:0 12px 32px #431a440b,inset 0 0 0 1px #ffffff70;
-    transition:transform .38s cubic-bezier(.2,.85,.3,1.35),box-shadow .3s;
+    transition:transform .4s var(--spring),box-shadow .3s;
   }
   .card::after{content:"";position:absolute;inset:0;border:1px solid #ffffff44;border-radius:inherit;pointer-events:none}
   .force-dark .card{box-shadow:0 10px 24px #0002,inset 0 0 0 1px #ffffff0d}
@@ -179,14 +179,12 @@
     background:linear-gradient(110deg,color-mix(in oklab,var(--surface-container-lowest) 71%,transparent),color-mix(in oklab,var(--tertiary-container) 65%,transparent));
     backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
   }
-  .pixels{width:58%;bottom:-7%;right:-3%;fill:var(--tertiary);transform:rotate(-11deg)}
   .card:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
   @media (hover:hover){
     .card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #38183d1c}
     .card:hover .go{transform:rotate(45deg);border-radius:14px}
     .card:hover .journal{transform:scale(1.025)}
     .card:hover .constellation{transform:scale(1.07)}
-    .card:hover .pixels{transform:rotate(-7deg) translateY(-5%)}
   }
   .card:active{transform:scale(.98)}
   footer{text-align:center;color:var(--on-surface-variant);font-size:13px;padding:14px 0 30px}
@@ -308,7 +306,6 @@
     .blog .copy h3{font-size:28px}
     .blog .copy p{font-size:14px}
     .constellation{top:0;height:60%;width:57%;right:13%}
-    .pixels{width:67%;bottom:32%}
     .panel{right:16px;top:80px}
   }
   @media (max-width:560px){
@@ -322,7 +319,6 @@
     .go{width:37px;height:37px}
     .go svg{width:18px;height:18px}
     .constellation{height:100%;width:51%;right:4%;top:0}
-    .pixels{width:52%;bottom:-9%}
     .copy h3{font-size:22px}
     .copy p{font-size:13px;margin-top:4px}
     footer{padding:0 0 20px}
@@ -335,6 +331,105 @@
     .moonlight circle:nth-of-type(2){display:none}
     .moonlight use:first-of-type{transform:translate(424px,26px) scale(.65)}
     .copy p{font-size:12px}
+  }
+  /* 根据访客本地时间变化的环境色。手动调色后回到 Material 配色。 */
+  [data-sky="morning"]{--glow-a:#ffd4a9;--glow-b:#f7b5ca;--glow-c:#fff0ce}
+  [data-sky="day"]{--glow-a:#ffc4d6;--glow-b:#d2bbff;--glow-c:#ffdfb4}
+  [data-sky="dusk"]{--glow-a:#ffab73;--glow-b:#be85e3;--glow-c:#ff92a4}
+  [data-sky="night"]{--glow-a:#8755b7;--glow-b:#765ec2;--glow-c:#b64f78}
+  [data-sky="night"] body{background:#171221}
+  [data-sky] .aurora span{opacity:.42}
+  [data-sky="night"] .aurora span{opacity:.25}
+  [data-sky="night"] .aurora::after{
+    content:"";position:absolute;inset:0;opacity:.44;
+    background:radial-gradient(1.6px 1.6px at 17% 33%,#fff6d9,transparent) 0 0/307px 253px,
+      radial-gradient(1.3px 1.3px at 54% 80%,#ffe3fa,transparent) 0 0/164px 181px;
+  }
+  [data-sky] .blog{
+    background:linear-gradient(122deg,color-mix(in oklab,var(--surface) 54%,var(--glow-a)),
+      color-mix(in oklab,var(--primary-container) 55%,var(--glow-b)));
+  }
+  [data-sky="night"] .blog{
+    background:linear-gradient(125deg,#3b2d47,#67416b 80%,#664e85);
+  }
+  #modeSeg{grid-template-columns:1.3fr 1.3fr 1fr 1fr}
+  #modeSeg button{padding-inline:2px}
+  .actions,.go,.panel{
+    background-image:linear-gradient(138deg,#ffffff24,transparent 49%,#ffffff0d);
+    backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);
+  }
+  .actions,.go{box-shadow:inset 0 1px 1px #ffffff40,0 5px 16px #3016320b}
+  .force-dark .brand-mark{color:var(--primary)}
+  .card.blog{border-radius:40px 22px 40px 40px}
+  .card.tree{border-radius:22px 40px 40px 22px}
+  .card.github{border-radius:40px 22px 40px 22px}
+  .github .pixels{
+    width:46%;max-width:184px;right:6%;bottom:8%;fill:var(--tertiary);
+    transform:rotate(-3deg);pointer-events:auto;
+  }
+  .pixels rect{transition:fill .2s}
+  .pixels rect:hover{fill:var(--primary);opacity:1}
+  .github .copy{align-self:flex-start}
+  .github .copy p{font-variant-numeric:tabular-nums}
+  .card.github:hover .pixels{transform:rotate(0)}
+  .card.github .go{background:color-mix(in oklab,var(--surface) 74%,transparent)}
+  @media (max-width:760px){
+    .card.blog{border-radius:30px 30px 18px 18px}
+    .card.tree{border-radius:18px 30px 18px 30px}
+    .card.github{border-radius:30px 18px 30px 18px}
+    .github .pixels{width:43%;max-width:146px;bottom:45%;right:28%}
+  }
+  @media (max-width:560px){
+    .github .pixels{width:45%;max-width:137px;bottom:8%;right:5%}
+    .card.github .copy p{font-size:12px}
+  }
+  @media (max-width:370px){
+    .github .pixels{right:4%;width:41%}
+    .intro h2{font-size:7.3vw}
+  }
+  footer span{margin-inline:9px;color:var(--primary)}
+  @media (max-width:420px){footer{font-size:11.5px}footer span{margin-inline:5px}}
+
+  /* 与插画中的关节对齐，猫爪、书和尾根保持固定。 */
+  .cat-back{transform-origin:451px 166px}
+  .cat-face{transform-origin:385px 188px}
+  .cat-eyes{transform-origin:382px 149px;transform:scaleY(0)}
+  .cat-eyes,.cat-lids,.cat-face{transition:transform .32s var(--spring),opacity .18s}
+  .cat-lids{transform-origin:382px 150px}
+  .blog:focus-visible .cat-face{transform:translateY(-5px) rotate(3deg)}
+  .force-light .blog:focus-visible .cat-eyes{transform:scaleY(1)}
+  .force-light .blog:focus-visible .cat-lids{opacity:0}
+  @media (hover:hover){
+    .blog:hover .cat-face{transform:translateY(-5px) rotate(3deg)}
+    .force-light .blog:hover .cat-eyes{transform:scaleY(1)}
+    .force-light .blog:hover .cat-lids{opacity:0}
+    .force-dark .blog:is(:hover,:focus-visible) .cat-face{transform:translateY(2px) rotate(-3deg)}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .aurora span{animation:drift 28s ease-in-out infinite alternate}
+    .aurora .a2{animation-duration:37s;animation-direction:alternate-reverse}
+    .aurora .a3{animation-delay:-13s}
+    .cat-back{animation:breathe 4s ease-in-out infinite}
+    .force-dark .cat-back{animation-duration:6s}
+    .cat-tail{animation:tail 10s ease-in-out infinite}
+    #stardust{animation:float 12s ease-in-out infinite alternate}
+    #lights{animation:glimmer 3.8s ease-in-out infinite alternate}
+    .comet{animation:trace 8s linear infinite}
+    .tree:hover .comet{stroke-width:4}
+    @keyframes drift{to{transform:translate(14%,11%) scale(1.14)}}
+    @keyframes breathe{50%{transform:scale(1.008,1.057)}}
+    @keyframes tail{
+      0%,60%,100%{d:path("M533 166C565 273 432 246 414 286C398 319 465 319 474 291")}
+      72%,89%{d:path("M533 166C565 273 432 246 414 286C398 319 471 316 487 302")}
+      81%{d:path("M533 166C565 273 432 246 414 286C398 319 454 314 456 287")}
+    }
+    @keyframes float{to{transform:translate(-6px,-12px);opacity:.65}}
+    @keyframes glimmer{from{opacity:.54}to{opacity:1}}
+    @keyframes trace{to{stroke-dashoffset:1000}}
+    @keyframes reveal{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(145vmax at var(--x) var(--y))}}
+    ::view-transition-old(root){animation:none}
+    ::view-transition-new(root){animation:reveal .48s cubic-bezier(.22,.75,.3,1) both;mix-blend-mode:normal}
+    :root.switching body{transition:none}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important}
@@ -351,7 +446,10 @@
       <div class="brand">
         <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
           <path id="flower" fill="currentColor" d="M94.00 50.00 Q103.61 64.36 88.11 72.00 Q89.24 89.24 72.00 88.11 Q64.36 103.61 50.00 94.00 Q35.64 103.61 28.00 88.11 Q10.76 89.24 11.89 72.00 Q-3.61 64.36 6.00 50.00 Q-3.61 35.64 11.89 28.00 Q10.76 10.76 28.00 11.89 Q35.64 -3.61 50.00 6.00 Q64.36 -3.61 72.00 11.89 Q89.24 10.76 88.11 28.00 Q103.61 35.64 94.00 50.00Z"/>
-          <path d="M60 28v32a13 13 0 0 1-26 0" stroke="var(--on-primary)" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <path fill="#342439" d="M17 49L15 15Q15 10 20 12L40 25Q50 22 60 25L80 12Q85 10 85 15L83 48C95 97 5 97 17 49Z"/>
+          <path fill="#f5a4ae" d="M22 22L33 29L24 36ZM78 22L67 29L76 36Z"/>
+          <path d="M29 50q6 8 12 0m18 0q6 8 12 0" fill="none" stroke="#fff2dc" stroke-width="5" stroke-linecap="round"/>
+          <path d="M45 60q5-3 10 0l-5 6Z" fill="#ffc1bb"/>
         </svg>
         <h1>Jasenon</h1>
       </div>
@@ -377,7 +475,7 @@
       </svg>
       <div class="intro">
         <div>
-          <h2>你好，我是 <span>Jasenon<svg viewBox="0 0 48 50" aria-hidden="true"><use href="#spark" transform="translate(18 27) scale(1.6)"/><use href="#spark" transform="translate(36 10) scale(.78)"/></svg></span></h2>
+          <h2><b id="greeting">你好</b>，我是 <span>Jasenon<svg viewBox="0 0 48 50" aria-hidden="true"><use href="#spark" transform="translate(18 27) scale(1.6)"/><use href="#spark" transform="translate(36 10) scale(.78)"/></svg></span></h2>
           <p>在这里写生活、做实验，也分享代码。</p>
         </div>
         <div class="clock">
@@ -410,6 +508,10 @@
                 <stop stop-color="#e2b4a1"/><stop offset=".14" stop-color="#fff2d4"/>
                 <stop offset=".85" stop-color="#fff7df"/><stop offset="1" stop-color="#ffdfbf"/>
               </linearGradient>
+              <linearGradient id="fade-grain" x2="0" y2="1">
+                <stop stop-color="white" stop-opacity="0"/><stop offset=".48" stop-color="white"/>
+              </linearGradient>
+              <mask id="paper-texture"><rect width="600" height="330" fill="url(#fade-grain)"/></mask>
               <pattern id="grain" width="110" height="110" patternUnits="userSpaceOnUse">
                 <rect width="110" height="110" filter="url(#fibres)"/>
               </pattern>
@@ -452,7 +554,7 @@
             <path fill="var(--ink)" opacity=".24" d="M8 324Q278 259 600 281V330H8Z"/>
 
             <!-- 睡着的猫和绕过书角的尾巴 -->
-            <path fill="var(--ink)" d="M316 197C335 148 360 82 452 81C520 80 559 119 558 178C558 228 531 251 481 257Z"/>
+            <path class="cat-back" fill="var(--ink)" d="M316 197C335 148 360 82 452 81C520 80 559 119 558 178C558 228 531 251 481 257Z"/>
             <path d="M502 143Q517 154 518 174M526 157l2 12M449 94l14 1" stroke="#987490" stroke-width="3" opacity=".55"/>
 
             <!-- 线装手记 -->
@@ -480,16 +582,21 @@
             <ellipse cx="393" cy="196" rx="96" ry="30" fill="#914967" opacity=".16" transform="rotate(-8 393 196)"/>
             <path fill="var(--ink)" d="M394 165Q407 132 448 138C499 143 513 170 492 192C475 210 448 195 427 198C381 201 338 235 317 220C296 204 338 187 363 180Z"/>
             <path d="M328 210q-6 3-6 11m15-10q-5 3-5 10M469 183q6 2 7 10" stroke="#926981" stroke-width="2.4"/>
-            <g transform="rotate(-9 382 145)">
+            <g class="cat-face"><g transform="rotate(-9 382 145)">
               <path fill="var(--ink)" d="M318 149L316 84Q317 70 329 78L365 105Q387 100 401 105L437 74Q447 66 447 80L444 148C453 220 312 215 318 149Z"/>
               <path fill="#c67786" d="M325 90L350 109L328 123ZM436 86L413 108L435 119Z"/>
-              <path d="M345 149q11 13 22 0m29 0q11 13 22 0" stroke="#ffedd1" stroke-width="3.6"/>
+              <g class="cat-eyes" fill="#ffe3a0">
+                <ellipse cx="356" cy="149" rx="10" ry="9"/><ellipse cx="407" cy="149" rx="10" ry="9"/>
+                <g fill="#24172a"><ellipse cx="354" cy="149" rx="5" ry="8"/><ellipse cx="405" cy="149" rx="5" ry="8"/></g>
+                <g fill="#fff"><circle cx="351" cy="146" r="2"/><circle cx="402" cy="146" r="2"/></g>
+              </g>
+              <path class="cat-lids" d="M345 149q11 13 22 0m29 0q11 13 22 0" stroke="#ffedd1" stroke-width="3.6"/>
               <path d="M376 160Q381 157 387 160L381 166Z" fill="#eb9b94"/>
               <path d="M381 165q-2 8-10 5m10-5q2 8 10 5" stroke="#edbbaf" stroke-width="2"/>
               <path d="M339 161L294 153m44 16-45 6m133-13 51-10m-50 18 46 6" stroke="#86536b" stroke-width="2.2"/>
               <path d="M351 165l-3 5m10-5-3 5m52-5-3 5m10-5-3 5" stroke="#da8391" stroke-width="2.5"/>
-            </g>
-            <path d="M533 166C565 273 432 246 414 286C398 319 465 319 474 291" stroke="var(--ink)" stroke-width="30"/>
+            </g></g>
+            <path class="cat-tail" d="M533 166C565 273 432 246 414 286C398 319 465 319 474 291" stroke="var(--ink)" stroke-width="30"/>
             <path d="M523 218C502 249 430 247 405 280" stroke="#946980" stroke-width="2" opacity=".5"/>
             <g color="var(--stem)">
               <use href="#sprig" transform="translate(73 340) rotate(-9) scale(1.18)"/>
@@ -503,7 +610,7 @@
               <use href="#bloom" transform="translate(556 214) rotate(23) scale(.68)"/>
             </g>
             <use href="#bloom" color="#eb7c71" transform="translate(516 258) rotate(-15) scale(.83)"/>
-            <rect y="1" width="600" height="329" fill="url(#grain)" opacity=".19" style="mix-blend-mode:overlay"/>
+            <rect y="1" width="600" height="329" fill="url(#grain)" mask="url(#paper-texture)" opacity=".14" style="mix-blend-mode:overlay"/>
           </svg>
           <div class="card-top">
             <svg class="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -529,6 +636,7 @@
             <g id="stardust"></g>
             <use href="#ribbon" stroke="#fcc2e7" stroke-width="9" fill="none" opacity=".45" style="filter:blur(5px)"/>
             <use href="#ribbon" stroke="url(#garland)" stroke-width="1.6" fill="none"/>
+            <use href="#ribbon" class="comet" stroke="#fff9cf" stroke-width="3" stroke-dasharray="12 238" stroke-linecap="round" fill="none"/>
             <g id="lights"></g>
             <circle cx="132" cy="32" r="29" fill="url(#halo)"/>
             <use href="#spark" fill="#fff6ba" transform="translate(132 32) scale(1.35)"/>
@@ -545,22 +653,32 @@
         </a>
 
         <a class="card github" href="https://github.com/JINCAI395">
-          <svg class="pixels" viewBox="0 0 240 180" aria-hidden="true"></svg>
+          <svg class="pixels" viewBox="0 0 236 136" role="img" aria-label="GitHub 贡献日历"></svg>
           <div class="card-top">
             <svg class="octocat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.38.81 1.11.81 2.24v3.28c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/>
             </svg>
             <span class="go"><svg aria-hidden="true"><use href="#out"/></svg></span>
           </div>
-          <div class="copy"><h3>GitHub</h3><p>我的代码与开源项目</p></div>
+          <div class="copy"><h3>GitHub</h3><p id="activity">我的代码与开源项目</p></div>
         </a>
       </div>
     </main>
-    <footer>© 2026 Jasenon · Made with care</footer>
+    <footer>© 2026 Jasenon<span aria-hidden="true">✦</span>把日子写成猫的枕边书。</footer>
   </div>
 
   <!-- 调色面板 -->
   <aside class="panel" id="colorPanel" role="dialog" aria-label="调色面板">
+    <div class="sec">
+      <div class="label">明暗模式</div>
+      <div class="seg" id="modeSeg" role="radiogroup" aria-label="明暗模式">
+        <button type="button" role="radio" data-mode="clock">随时间</button>
+        <button type="button" role="radio" data-mode="auto">随系统</button>
+        <button type="button" role="radio" data-mode="light">浅色</button>
+        <button type="button" role="radio" data-mode="dark">深色</button>
+      </div>
+      <p class="hint">随时间模式在本地 20 点至次日 6 点使用深色。手动选色后保留自选配色。</p>
+    </div>
     <div class="sec">
       <div class="sec-head">
         <div class="sec-title">
@@ -595,15 +713,13 @@
   </aside>
 
   <script type="module">
-    // ---------- 深浅主题 ----------
-    // Decorative SVGs are drawn once, with a repeatable distribution.
+    // 星尘只绘制一次，固定布局避免刷新时跳动。
     function decorate(){
       let seed = 25;
       const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
       const dust = document.querySelector("#stardust");
       const lights = document.querySelector("#lights");
       const ribbon = document.querySelector("#ribbon");
-      const pixels = document.querySelector(".pixels");
       function draw(parent, tag, attrs){
         const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
         for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
@@ -621,17 +737,74 @@
         draw(lights,"circle",{cx:pt.x+(rand()-.5)*spread,cy:pt.y+(rand()-.5)*spread,
           r:i%9 ? .4+rand() : 2,fill:["#ffe1af","#ffb4dd","#fff","#bdadff"][i%4]});
       }
-      for(let i=0;i<12;i++) for(let j=0;j<9;j++){
-        const fade = Math.min(1,i/6,j/4);
-        if(!fade) continue;
-        draw(pixels,"rect",{x:i*20,y:j*20,width:16,height:16,rx:4,opacity:(.1+rand()**2*.86)*fade});
-      }
     }
     decorate();
 
-    function updateClock(){
-      const date = new Date();
-      const m = date.getMinutes(), h = date.getHours();
+    async function drawCalendar(){
+      const response = await fetch("./calendar.json", {cache:"no-cache"});
+      if(!response.ok) return;
+      const {start,end,levels} = await response.json();
+      const chart = document.querySelector(".pixels");
+      const tint = [.15,.42,.62,.8,1];
+      if(levels.length < 78 || levels.length > 84 || levels.some(v=>!Number.isInteger(v) || v<0 || v>4)) return;
+      const days = levels.filter(Boolean).length;
+      const activity = document.getElementById("activity");
+      const asOf = end.slice(5).replace("-","/");
+      activity.textContent = "近 12 周 · " + days + " 天有贡献";
+      activity.title = "截至 " + asOf + " 的 GitHub 公开贡献记录";
+      if(Date.now() - Date.parse(end) > 3*86400000) activity.textContent = "12 周贡献 · 截至 " + asOf;
+      chart.setAttribute("aria-label","GitHub 贡献日历，" + start + " 至 " + end);
+      levels.forEach((level,i) => {
+        const cell = document.createElementNS(chart.namespaceURI,"rect");
+        const label = document.createElementNS(chart.namespaceURI,"title");
+        const day = new Date(Date.parse(start) + i*86400000).toISOString().slice(0,10);
+        label.textContent = day + (level ? " · 贡献等级 " + level + "/4" : " · 无贡献");
+        cell.append(label);
+        cell.setAttribute("x", Math.floor(i / 7)*20);
+        cell.setAttribute("y", i%7*20);
+        cell.setAttribute("width", 16);
+        cell.setAttribute("height", 16);
+        cell.setAttribute("rx", 4.5);
+        cell.setAttribute("opacity", tint[level]);
+        chart.append(cell);
+      });
+    }
+    drawCalendar().catch(() => {}); // 读取失败时保留普通 GitHub 入口。
+
+    const root = document.documentElement;
+    const THEME_KEY = "navTheme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const modeSeg = document.getElementById("modeSeg");
+    const themeToggle = document.getElementById("themeToggle");
+    const isDark = () => root.classList.contains("force-dark");
+    let mode = "clock";
+    try { mode = localStorage.getItem(THEME_KEY) || mode; } catch {}
+    let period;
+
+    function applyTheme(){
+      const dark = mode === "clock" ? period === "night" : mode === "auto" ? systemTheme.matches : mode === "dark";
+      root.style.colorScheme = dark ? "dark" : "light";
+      root.classList.toggle("force-dark", dark);
+      root.classList.toggle("force-light", !dark);
+      themeToggle.setAttribute("aria-label", dark ? "切换到浅色" : "切换到深色");
+      for(const button of modeSeg.children){
+        button.setAttribute("aria-checked", String(button.dataset.mode === mode));
+      }
+      applyScheme();
+      if (panel.classList.contains("open")) renderStyleGrid();
+    }
+
+    function updateTime(){
+      const date = new Date(), h = date.getHours();
+      const next = h < 6 || h >= 20 ? "night" : h < 12 ? "morning" : h < 17 ? "day" : "dusk";
+      const greeting = h < 6 ? "夜深了" : h < 12 ? "早安" : h < 17 ? "午安" : h < 19 ? "傍晚好" : "晚上好";
+      document.getElementById("greeting").textContent = greeting;
+      if(period !== next){
+        period = next;
+        applyTheme();
+      }
+      const m = date.getMinutes();
       const pad = v => String(v).padStart(2,"0");
       const now = document.getElementById("now");
       now.dateTime = date.toISOString();
@@ -640,36 +813,32 @@
       now.replaceChildren(digits,date.toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"short"}));
       document.getElementById("minute").setAttribute("transform","rotate("+ m*6 +" 50 50)");
       document.getElementById("hour").setAttribute("transform","rotate("+ (h*30+m/2) +" 50 50)");
-      setTimeout(updateClock,60000-date.getSeconds()*1000-date.getMilliseconds());
+      clearTimeout(clockTimer);
+      clockTimer = setTimeout(updateTime,60000-date.getSeconds()*1000-date.getMilliseconds());
     }
-    updateClock();
-
-    const THEME_KEY = "navTheme";
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-    let mode = localStorage.getItem(THEME_KEY) || "auto";
-    const isDark = () => document.documentElement.classList.contains("force-dark");
-
-    function applyTheme(){
-      const dark = mode === "auto" ? systemTheme.matches : mode === "dark";
-      document.documentElement.style.colorScheme = dark ? "dark" : "light";
-      document.documentElement.classList.toggle("force-dark", dark);
-      document.documentElement.classList.toggle("force-light", !dark);
+    let clockTimer;
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateTime();
+    });
+    systemTheme.addEventListener("change", () => { if(mode === "auto") applyTheme(); });
+    function setMode(next, source){
+      if(next === mode) return;
+      mode = next;
+      try { localStorage.setItem(THEME_KEY, mode); } catch {}
+      if(!document.startViewTransition || reduce.matches){
+        applyTheme();
+        return;
+      }
+      const {left,top,width,height} = source.getBoundingClientRect();
+      root.style.setProperty("--x", left + width/2 + "px");
+      root.style.setProperty("--y", top + height/2 + "px");
+      root.classList.add("switching");
+      document.startViewTransition(applyTheme).finished.finally(() => root.classList.remove("switching"));
     }
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      mode = isDark() ? "light" : "dark";
-      localStorage.setItem(THEME_KEY, mode);
-      applyTheme();
-      applyScheme(); // 配色随明暗重新解算
-      // 面板开着时，九宫格色卡也要按新明暗重算
-      if (engine && document.getElementById("colorPanel").classList.contains("open")) renderStyleGrid();
-    });
-    applyTheme();
-    systemTheme.addEventListener("change", () => {
-      if(mode !== "auto") return;
-      applyTheme();
-      applyScheme();
-      if(panel.classList.contains("open")) renderStyleGrid();
-    });
+    themeToggle.addEventListener("click", () => setMode(isDark() ? "light" : "dark",themeToggle));
+    for(const button of modeSeg.children){
+      button.addEventListener("click", () => setMode(button.dataset.mode,button));
+    }
 
     // ---------- 调色（Material 3 动态配色，与博客同引擎） ----------
     const PREFS_KEY = "navColorPrefs";
@@ -725,22 +894,24 @@
     }
 
     function applyScheme(){
+      if(mode === "clock" && !isDirty()) root.dataset.sky = period;
+      else delete root.dataset.sky;
       if (!engine) return;
       const dark = isDark();
-      const root = document.documentElement.style;
+      const style = root.style;
 
       const page = resolve(prefs.hue, dark, prefs.style, prefs.spec);
-      for (const role of PAGE_ROLES) if (page[role]) root.setProperty("--" + kebab(role), page[role]);
+      for (const role of PAGE_ROLES) if (page[role]) style.setProperty("--" + kebab(role), page[role]);
 
-      // Keep the journal colors for the default theme and tint it with custom hues.
+      // 手记保留原始墨色，仅随手动选色偏移。
       const shift = prefs.hue - DEFAULTS.hue;
       const tint = prefs.style === "monochrome" ? "grayscale(1)" : shift ? "hue-rotate(" + shift + "deg)" : "none";
-      root.setProperty("--scene-filter",tint);
+      style.setProperty("--scene-filter",tint);
       syncPanel();
     }
 
     function savePrefs(){
-      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
     }
 
     // ---------- 面板 UI ----------
@@ -857,7 +1028,8 @@
       });
     }
 
-    // 访客若改过配色，首屏后静默加载引擎还原其配色；否则等打开面板再加载
+    updateTime();
+    // 自选配色优先加载，默认配色等浏览器空闲时再校准。
     if (isDirty()) {
       loadEngine().then(applyScheme).catch(() => {});
     } else {
