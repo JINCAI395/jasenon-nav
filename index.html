@@ -29,18 +29,6 @@
   --on-surface:#3b2f35;
   --on-surface-variant:#695b62;
   --outline-variant:#bfadb5;
-  --c-blog-accent:#824f6e;
-  --c-blog-on-accent:#fff7f8;
-  --c-blog-container:#fdbce1;
-  --c-blog-on-container:#653654;
-  --c-tree-accent:#286a56;
-  --c-tree-on-accent:#e5fff2;
-  --c-tree-container:#aef0d6;
-  --c-tree-on-container:#175c49;
-  --c-github-accent:#685b61;
-  --c-github-on-accent:#fff5f8;
-  --c-github-container:#f0dee5;
-  --c-github-on-container:#5b4e54;
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -59,18 +47,6 @@
   --on-surface:#f4e1e8;
   --on-surface-variant:#b7a7ae;
   --outline-variant:#51444b;
-  --c-blog-accent:#ecb8d4;
-  --c-blog-on-accent:#5a344b;
-  --c-blog-container:#6e465e;
-  --c-blog-on-container:#ffd9ec;
-  --c-tree-accent:#a0d1bd;
-  --c-tree-on-accent:#184839;
-  --c-tree-container:#2c5b4b;
-  --c-tree-on-container:#bceed9;
-  --c-github-accent:#d3c2c9;
-  --c-github-on-accent:#493d43;
-  --c-github-container:#4f4349;
-  --c-github-on-container:#ddccd3;
 }
 }
 .force-light{
@@ -89,18 +65,6 @@
   --on-surface:#3b2f35;
   --on-surface-variant:#695b62;
   --outline-variant:#bfadb5;
-  --c-blog-accent:#824f6e;
-  --c-blog-on-accent:#fff7f8;
-  --c-blog-container:#fdbce1;
-  --c-blog-on-container:#653654;
-  --c-tree-accent:#286a56;
-  --c-tree-on-accent:#e5fff2;
-  --c-tree-container:#aef0d6;
-  --c-tree-on-container:#175c49;
-  --c-github-accent:#685b61;
-  --c-github-on-accent:#fff5f8;
-  --c-github-container:#f0dee5;
-  --c-github-on-container:#5b4e54;
 }
 .force-dark{
   --primary:#ecb8d4;
@@ -118,18 +82,6 @@
   --on-surface:#f4e1e8;
   --on-surface-variant:#b7a7ae;
   --outline-variant:#51444b;
-  --c-blog-accent:#ecb8d4;
-  --c-blog-on-accent:#5a344b;
-  --c-blog-container:#6e465e;
-  --c-blog-on-container:#ffd9ec;
-  --c-tree-accent:#a0d1bd;
-  --c-tree-on-accent:#184839;
-  --c-tree-container:#2c5b4b;
-  --c-tree-on-container:#bceed9;
-  --c-github-accent:#d3c2c9;
-  --c-github-on-accent:#493d43;
-  --c-github-container:#4f4349;
-  --c-github-on-container:#ddccd3;
 }
 
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -144,116 +96,103 @@
 
   /* 背景光晕：跟随主题色 */
   .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .aurora span{position:absolute;border-radius:50%;filter:blur(95px);opacity:.5;transition:background .4s}
+  .aurora span{position:absolute;border-radius:50%;filter:blur(95px);opacity:.34;transition:background .4s}
   .aurora .a1{width:46vw;height:46vw;min-width:320px;min-height:320px;top:-14vw;left:-10vw;background:var(--primary-container)}
   .aurora .a2{width:40vw;height:40vw;min-width:280px;min-height:280px;top:8vh;right:-12vw;background:var(--tertiary-container)}
   .aurora .a3{width:38vw;height:38vw;min-width:260px;min-height:260px;bottom:-16vw;left:26vw;background:var(--secondary-container)}
   .force-dark .aurora span{opacity:.2}
 
-  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 24px;min-height:100vh;display:flex;flex-direction:column;transition:padding-right .28s cubic-bezier(.2,.8,.2,1)}
-  /* 宽屏打开调色面板时，内容区让位，保证调色时 5 张卡片都看得见 */
-  @media (min-width:1100px){
-    body.panel-open .wrap{padding-right:356px}
+  .wrap{
+    position:relative;max-width:1120px;margin:auto;padding:0 36px;
+    min-height:100svh;display:flex;flex-direction:column;
   }
-
-  /* 顶栏 */
-  header{display:flex;align-items:center;justify-content:space-between;padding:30px 0}
-  .brand{display:flex;align-items:center;gap:14px}
-  .brand-mark{
-    width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
-    font-size:24px;font-weight:700;color:var(--on-primary);
-    background:linear-gradient(140deg,var(--primary),var(--tertiary));
-    box-shadow:0 6px 16px color-mix(in oklab,var(--primary) 35%,transparent);
+  header,.brand,.actions,.card-top,.intro,.clock{display:flex;align-items:center}
+  header,.card-top,.intro{justify-content:space-between}
+  header{padding:32px 0 18px}
+  .brand{gap:11px}
+  .brand-mark{width:45px;height:45px;color:var(--primary);transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-15deg)}
+  .brand h1{font-size:23px;letter-spacing:-.6px}
+  .actions,.go{
+    border:1px solid #ffffffa8;background:color-mix(in oklab,var(--surface-container-lowest) 54%,transparent);
+    backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+    box-shadow:0 4px 18px #41244809;border-radius:40px;
   }
-  .brand h1{font-size:20px;font-weight:700;letter-spacing:.3px}
-  .brand p{font-size:12.5px;color:var(--on-surface-variant);margin-top:1px}
-  .actions{display:flex;align-items:center;gap:10px}
-  .icon-btn{
-    width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in oklab,var(--outline-variant) 45%,transparent);
-    background:color-mix(in oklab,var(--surface-container-lowest) 72%,transparent);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    color:var(--on-surface);cursor:pointer;display:grid;place-items:center;
-    box-shadow:0 6px 18px rgba(30,25,45,.08);
-    transition:transform .2s,background .3s,color .3s;
-  }
-  .icon-btn:hover{transform:scale(1.07)}
-  .icon-btn:active{transform:scale(.95)}
-  .icon-btn[aria-expanded="true"]{background:var(--primary-container);color:var(--on-primary-container)}
-  /* 主题图标：浅色显示月亮，深色显示太阳 */
-  #themeToggle .ico-sun{display:none}
-  #themeToggle .ico-moon{display:block}
+  .force-dark :is(.actions,.go){border-color:#ffffff24}
+  .actions{padding:4px;gap:4px}
+  .icon-btn,.go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:transform .3s,background .25s,border-radius .3s}
+  .icon-btn{background:none;cursor:pointer;border:none;color:var(--on-surface)}
+  .icon-btn:hover,.icon-btn[aria-expanded="true"]{background:var(--primary-container);color:var(--on-primary-container);border-radius:16px}
+  .icon-btn:active{transform:scale(.9)}
+  #themeToggle .ico-sun,.force-dark #themeToggle .ico-moon{display:none}
   .force-dark #themeToggle .ico-sun{display:block}
-  .force-dark #themeToggle .ico-moon{display:none}
 
-  /* 主区 */
-  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0 clamp(40px,10vh,110px)}
-  .intro{margin-bottom:30px}
-  .intro h2{font-size:clamp(30px,5vw,48px);font-weight:750;letter-spacing:-.5px}
-  .intro p{color:var(--on-surface-variant);margin-top:8px;font-size:15px}
-
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-
+  main{transition:margin .32s cubic-bezier(.2,.75,.2,1);flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px 0 44px}
+  .symbols{position:absolute}
+  .intro{margin:0 6px clamp(30px,5vh,58px)}
+  .intro h2{font-size:clamp(40px,4.8vw,62px);line-height:1.22;letter-spacing:-.045em}
+  .intro h2 span{color:var(--primary);position:relative;white-space:nowrap}
+  .intro h2 svg{width:.82em;position:absolute;left:104%;top:.02em;fill:var(--primary)}
+  .intro p{font-size:17px;color:var(--on-surface-variant);margin-top:14px;letter-spacing:.03em}
+  .clock{gap:14px}
+  .clock svg{width:76px}
+  .clock use{color:color-mix(in oklab,var(--secondary-container) 65%,var(--surface))}
+  .clock time{font-size:14px;color:var(--on-surface-variant);white-space:nowrap}
+  .clock strong{display:block;line-height:1.25;font:600 30px/1.3 system-ui;color:var(--on-surface);font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:1.22fr 1fr;grid-template-rows:repeat(2,clamp(202px,24vh,235px));gap:18px}
   .card{
-    --accent:var(--primary);--on-accent:var(--on-primary);
-    --container:var(--primary-container);--on-container:var(--on-primary-container);
-    position:relative;display:flex;flex-direction:column;
-    background:color-mix(in oklab,var(--surface-container-lowest) 74%,transparent);
-    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-    border:1px solid color-mix(in oklab,var(--outline-variant) 40%,transparent);
-    border-radius:26px;padding:26px 24px 24px;min-height:220px;
-    text-decoration:none;color:inherit;overflow:hidden;
-    box-shadow:0 10px 30px rgba(30,25,45,.08),0 2px 8px rgba(30,25,45,.05);
-    transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,background .3s;
+    display:flex;flex-direction:column;justify-content:space-between;position:relative;
+    overflow:hidden;text-decoration:none;isolation:isolate;padding:26px 30px 28px;
+    border-radius:36px;color:var(--on-surface);
+    box-shadow:0 12px 32px #431a440b,inset 0 0 0 1px #ffffff70;
+    transition:transform .38s cubic-bezier(.2,.85,.3,1.35),box-shadow .3s;
   }
-  .force-dark .card{box-shadow:0 10px 30px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25)}
-  .card::before{
-    content:"";position:absolute;inset:0 0 auto;height:4px;
-    background:var(--accent);opacity:.9;
-    transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  .card::after{content:"";position:absolute;inset:0;border:1px solid #ffffff44;border-radius:inherit;pointer-events:none}
+  .force-dark .card{box-shadow:0 10px 24px #0002,inset 0 0 0 1px #ffffff0d}
+  .force-dark .card::after{border-color:#ffffff15}
+  .card-top>svg{width:36px;height:36px}
+  .card-top,.copy{position:relative}
+  .go svg{width:21px;height:21px}
+  .copy h3{font-size:28px;line-height:1.25;letter-spacing:-.025em}
+  .copy p{font-size:15px;margin-top:7px;opacity:.85}
+  .blog{
+    grid-row:span 2;justify-content:flex-start;gap:24px;padding:32px 36px;
+    background:linear-gradient(115deg,color-mix(in oklab,var(--secondary-container) 78%,var(--surface)),color-mix(in oklab,var(--primary-container) 85%,var(--surface)));
+    --horizon:#ffdfba;--water:#ffcaaf;--back:#f5aea2;--ridge:#df8696;--mid:#b46182;--bank:#854968;--front:#502e51;
   }
-  .card:hover,.card:focus-visible{
-    transform:translateY(-7px);border-color:var(--accent);outline:none;
-    box-shadow:0 22px 50px rgba(30,25,45,.16),0 6px 16px rgba(30,25,45,.10);
+  .blog .card-top>svg{width:42px;height:42px}
+  .blog .copy h3{font-size:36px}
+  .blog .copy p{font-size:16px}
+  .landscape,.pixels,.constellation{position:absolute;pointer-events:none;transition:transform .65s cubic-bezier(.22,.75,.35,1)}
+  .landscape{bottom:0;left:0;width:100%;height:auto;transform-origin:center bottom;filter:var(--scene-filter,none)}
+  .force-dark .blog{
+    --horizon:#b76584;--water:#d9878e;--back:#a65680;--ridge:#773f69;--mid:#542c52;--bank:#3e2040;--front:#27162e;
   }
-  .force-dark .card:hover,.force-dark .card:focus-visible{box-shadow:0 22px 50px rgba(0,0,0,.55),0 6px 16px rgba(0,0,0,.4)}
-  .card:hover::before,.card:focus-visible::before{transform:scaleX(1)}
-  .card:active{transform:translateY(-3px) scale(.99)}
-
-  .card-top{display:flex;align-items:flex-start;justify-content:space-between}
-  .icon{
-    width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
-    font-size:26px;font-weight:700;color:var(--on-accent);background:var(--accent);
-    box-shadow:0 8px 20px color-mix(in oklab,var(--accent) 32%,transparent);
-    transition:background .3s,color .3s;
+  .tree{
+    background:radial-gradient(ellipse at 72% 90%,#83528b77,transparent 58%),linear-gradient(120deg,#302240,color-mix(in oklab,var(--tertiary) 42%,#392753));
+    color:#fff7ff;
   }
-  .go{
-    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    font-size:17px;color:var(--on-surface-variant);
-    background:var(--surface-container-low);
-    transition:background .25s,color .25s,transform .25s;
+  .tree .stars{color:#ffe3ab}
+  .tree .go{background:#ffffff20;border-color:#ffffff38}
+  .constellation{height:100%;width:55%;right:3%;top:0}
+  .github{
+    background:linear-gradient(110deg,color-mix(in oklab,var(--surface-container-lowest) 71%,transparent),color-mix(in oklab,var(--tertiary-container) 65%,transparent));
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
   }
-  .card:hover .go{background:var(--accent);color:var(--on-accent);transform:translate(2px,-2px)}
-
-  .card-body{margin-top:auto;padding-top:18px}
-  .card h3{font-size:19px;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
-  .card h3 .name{white-space:nowrap}
-  .tag{
-    font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;
-    color:var(--on-container);background:var(--container);padding:3px 8px;border-radius:999px;
-    transition:background .3s,color .3s;
+  .pixels{width:58%;bottom:-7%;right:-3%;fill:var(--tertiary);transform:rotate(-11deg)}
+  .card:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+  @media (hover:hover){
+    .card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #38183d1c}
+    .card:hover .go{transform:rotate(45deg);border-radius:14px}
+    .card:hover .landscape{transform:scale(1.045)}
+    .card:hover .constellation{transform:scale(1.07)}
+    .card:hover .pixels{transform:rotate(-7deg) translateY(-5%)}
   }
-  .card p{color:var(--on-surface-variant);font-size:13.5px;margin-top:7px;line-height:1.55}
-
-  /* 各站点配色（由主题色相派生） */
-  .card-blog{--accent:var(--c-blog-accent);--on-accent:var(--c-blog-on-accent);--container:var(--c-blog-container);--on-container:var(--c-blog-on-container)}
-  .card-tree{--accent:var(--c-tree-accent);--on-accent:var(--c-tree-on-accent);--container:var(--c-tree-container);--on-container:var(--c-tree-on-container)}
-  .card-github{--accent:var(--c-github-accent);--on-accent:var(--c-github-on-accent);--container:var(--c-github-container);--on-container:var(--c-github-on-container)}
-
-  footer{text-align:center;padding:18px 0 34px;font-size:12.5px;color:var(--on-surface-variant)}
-
-  /* ============ 调色面板（复刻博客 DisplaySettings） ============ */
+  .card:active{transform:scale(.98)}
+  footer{text-align:center;color:var(--on-surface-variant);font-size:13px;padding:14px 0 30px}
+  .panel:not(.open){visibility:hidden}
   .panel{
-    position:fixed;top:86px;right:max(24px,calc(50vw - 520px + 24px));z-index:50;
+    position:fixed;top:94px;right:max(24px,calc(50vw - 524px));z-index:50;
     width:320px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 110px);overflow-y:auto;
     background:color-mix(in oklab,var(--surface-container-lowest) 88%,transparent);
     backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
@@ -273,6 +212,7 @@
     width:28px;height:28px;border-radius:8px;border:0;background:transparent;color:var(--on-surface-variant);
     cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s,background .2s,transform .15s;
   }
+  .reset-btn:not(.show){visibility:hidden}
   .reset-btn.show{opacity:1;pointer-events:auto}
   .reset-btn:hover{background:var(--surface-container-low)}
   .reset-btn:active{transform:scale(.9)}
@@ -329,32 +269,72 @@
   .seg button[aria-checked="true"]{background:var(--secondary-container);color:var(--on-secondary-container);font-weight:700}
   .hint{font-size:11.5px;color:var(--on-surface-variant);margin-top:10px;line-height:1.5}
 
-  .intro h2{color:var(--primary)}
-  .card-top{position:relative}
-  .card-top::before{
-    content:"";position:absolute;inset:-26px -24px -18px;pointer-events:none;
-    background:radial-gradient(ellipse at top left,color-mix(in oklab,var(--container) 52%,transparent),transparent 75%);
-    z-index:-1;
+  @media (min-width:1180px){
+    body.panel-open main{margin-left:max(-155px,calc(524px - 50vw + 36px));margin-right:clamp(155px,calc(880px - 50vw),290px)}
+    .panel{right:max(24px,calc(50vw - 690px))}
   }
-  .card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{transition:none!important;animation:none!important}
+
+  @media (min-width:1180px) and (max-width:1280px){
+    .panel-open .card:not(.blog){padding:22px}
+    .panel-open .copy p{font-size:14px}
+    .panel-open .constellation{right:0}
+  }
+  @media (min-width:761px) and (max-height:810px){
+    header{padding:20px 0 8px}
+    main{padding:20px 0 24px}
+    .intro{margin-bottom:28px}
+    footer{padding:10px 0 16px}
+  }
+  @media (max-width:960px){
+    .wrap{padding:0 24px}
+    .grid{grid-template-columns:1.05fr 1fr;gap:14px}
+    .card{padding:22px}
+    .copy h3{font-size:24px}
+    .copy p{font-size:14px}
+    .clock svg{width:62px}
+    .constellation{right:0}
+    .grid{grid-template-rows:repeat(2,190px)}
   }
   @media (max-width:760px){
-    .card-top{position:static}
-    .card-top::before{display:none}
-    .grid{grid-template-columns:1fr;gap:14px}
-    .card{min-height:118px;flex-direction:row;align-items:center;gap:18px;padding:18px 54px 18px 18px}
-    .card-body{margin:0;padding:0}
-    .go{position:absolute;right:16px;top:calc(50% - 17px)}
-    .intro{margin-bottom:24px}
-    .panel{right:16px;top:78px}
+    header{padding:20px 0 8px}
+    main{padding:30px 0}
+    .intro{margin:0 2px 26px}
+    .intro h2{font-size:clamp(25px,7.7vw,40px)}
+    .intro p{font-size:14px;margin-top:10px}
+    .clock{display:none}
+    .grid{grid-template-columns:1fr 1fr;grid-template-rows:auto 198px}
+    .blog{grid-column:span 2;grid-row:auto;min-height:clamp(285px,60vw,460px);gap:12px}
+    .card{border-radius:28px}
+    .blog .copy h3{font-size:28px}
+    .blog .copy p{font-size:14px}
+    .constellation{top:0;height:60%;width:57%;right:13%}
+    .pixels{width:67%;bottom:32%}
+    .panel{right:16px;top:80px}
   }
-  @media (max-width:460px){
+  @media (max-width:560px){
     .wrap{padding:0 16px}
-    .card{min-height:108px;padding:16px;gap:12px}
-    .icon{width:46px;height:46px;border-radius:15px}
-    .go{display:none}
+    .brand h1{font-size:20px}
+    .brand-mark{width:40px;height:40px}
+    .grid{grid-template-columns:1fr;grid-template-rows:auto 154px 154px;gap:12px}
+    .blog{grid-column:auto;min-height:clamp(274px,75vw,370px)}
+    .card{padding:18px 21px}
+    .card-top>svg,.blog .card-top>svg{width:32px;height:32px}
+    .go{width:37px;height:37px}
+    .go svg{width:18px;height:18px}
+    .constellation{height:100%;width:51%;right:4%;top:0}
+    .pixels{width:52%;bottom:-9%}
+    .copy h3{font-size:22px}
+    .copy p{font-size:13px;margin-top:4px}
+    .birds{transform:translate(42px,-6px)}
+    footer{padding:0 0 20px}
+  }
+  @media (max-width:360px){
+    .blog{min-height:266px}
+    .birds{transform:translate(84px,-20px)}
+    .copy p{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
   }
 </style>
 </head>
@@ -366,11 +346,11 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <div class="brand-mark">J</div>
-        <div>
-          <h1>Jasenon</h1>
-          <p>个人站点导航</p>
-        </div>
+        <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <path id="flower" fill="currentColor" d="M94.00 50.00 Q103.61 64.36 88.11 72.00 Q89.24 89.24 72.00 88.11 Q64.36 103.61 50.00 94.00 Q35.64 103.61 28.00 88.11 Q10.76 89.24 11.89 72.00 Q-3.61 64.36 6.00 50.00 Q-3.61 35.64 11.89 28.00 Q10.76 10.76 28.00 11.89 Q35.64 -3.61 50.00 6.00 Q64.36 -3.61 72.00 11.89 Q89.24 10.76 88.11 28.00 Q103.61 35.64 94.00 50.00Z"/>
+          <path d="M60 28v32a13 13 0 0 1-26 0" stroke="var(--on-primary)" stroke-width="11" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h1>Jasenon</h1>
       </div>
       <div class="actions">
         <button class="icon-btn" id="paletteToggle" title="调色面板" aria-label="打开调色面板" aria-expanded="false" aria-controls="colorPanel">
@@ -384,47 +364,169 @@
     </header>
 
     <main>
+      <svg class="symbols" width="0" height="0" aria-hidden="true">
+        <defs>
+          <path id="spark" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
+          <symbol id="out" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </symbol>
+        </defs>
+      </svg>
       <div class="intro">
-        <h2>去哪儿逛逛？</h2>
-        <p>我是 Jasenon，在这里写生活、做实验，也分享代码。</p>
+        <div>
+          <h2>你好，我是 <span>Jasenon<svg viewBox="0 0 48 50" aria-hidden="true"><use href="#spark" transform="translate(18 27) scale(1.6)"/><use href="#spark" transform="translate(36 10) scale(.78)"/></svg></span></h2>
+          <p>在这里写生活、做实验，也分享代码。</p>
+        </div>
+        <div class="clock">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#flower"/>
+            <circle cx="50" cy="50" r="35" fill="none" stroke="var(--on-surface)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray=".1 18.226" opacity=".7"/>
+            <g stroke-linecap="round">
+              <path id="hour" d="M50 50V31" stroke="var(--on-surface)" stroke-width="7"/>
+              <path id="minute" d="M50 50V23" stroke="var(--primary)" stroke-width="5"/>
+            </g>
+            <circle cx="50" cy="50" r="3" fill="var(--on-surface)"/>
+          </svg>
+          <time id="now"></time>
+        </div>
       </div>
 
       <div class="grid">
-        <a class="card card-blog" href="https://blog.jasenon.top/">
+        <a class="card blog" href="https://blog.jasenon.top/">
+          <svg class="landscape" viewBox="0 0 600 310" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="var(--horizon)" stop-opacity="0"/>
+                <stop offset=".56" stop-color="var(--horizon)"/>
+              </linearGradient>
+              <linearGradient id="lake" x2=".1" y2="1">
+                <stop stop-color="var(--water)"/>
+                <stop offset="1" stop-color="var(--ridge)"/>
+              </linearGradient>
+              <linearGradient id="beam" x2="0" y2="1">
+                <stop stop-color="#fff5cc"/><stop offset="1" stop-color="#fff5cc" stop-opacity="0"/>
+              </linearGradient>
+              <g id="pine">
+                <path fill="currentColor" d="M-1 0v-8h-13l7-12h-5l8-13h-4l8-18 8 18H4l8 13H7l7 12H1v8z"/>
+              </g>
+              <g id="grove">
+                <use href="#pine" transform="translate(0 0) scale(.75)"/>
+                <use href="#pine" transform="translate(14 2) scale(1.15)"/>
+                <use href="#pine" transform="translate(27 1) scale(.9)"/>
+                <use href="#pine" transform="translate(40 0) scale(.6)"/>
+              </g>
+              <path id="bird" d="M-9 -2Q-2 -2 0 3Q3 -4 9 -5" stroke="var(--front)" stroke-linecap="round" stroke-width="2"/>
+            </defs>
+            <path fill="url(#sky)" d="M0 0h600v220H0z"/>
+            <g class="sun">
+              <circle cx="420" cy="110" r="84" fill="#fff9cf" opacity=".13"/>
+              <circle cx="420" cy="110" r="62" fill="#fff9cf" opacity=".26"/>
+              <circle cx="420" cy="110" r="43" fill="#fff6d6"/>
+            </g>
+            <g fill="#fff8ee" opacity=".62">
+              <path d="M213 97q6-9 25-9 14-21 36-6 19-6 25 6 23-1 34 9zM455 76q7-8 34-9 13-20 33-9 28-37 61 1l17-2v19z"/>
+              <rect x="331" y="105" width="52" height="3" rx="2"/><rect x="466" y="83" width="70" height="3" rx="2"/>
+            </g>
+            <g class="birds">
+              <use href="#bird" transform="translate(314 49) rotate(-5)"/>
+              <use href="#bird" transform="translate(337 35) scale(.7)"/>
+              <use href="#bird" transform="translate(345 59) scale(.5)"/>
+            </g>
+            <path fill="var(--back)" d="M0 120L87 88 138 122 159 115 202 139 279 108 300 115 321 112 376 140 449 123 475 128 531 97 600 85V203H0Z"/>
+            <path fill="var(--ridge)" d="M0 87Q48 91 117 140T227 158L288 137 343 152 399 160Q465 150 518 126T600 91V211H0Z"/>
+            <path fill="url(#lake)" d="M0 174H600V310H0z"/>
+            <path fill="url(#beam)" opacity=".72" d="M398 174h38l8 6-47 3 34 4-2 3 19 4-45 5 22 3-33 5 59 7-14 2 25 6-75 8 48 5-48 22z"/>
+            <g stroke="#fff5da" stroke-linecap="round" opacity=".75">
+              <path d="M360 182h26m-59 8h37m13 8h22m40-14h17m-8 19h40m-177 21h42m14-5h17m44-11h35m-89 32h83M336 205h14"/>
+            </g>
+            <path fill="var(--mid)" d="M600 120q-35 0-70 24t-95 30h165zM0 115q42 3 98 21t101 26l67 1 66 12H0z"/>
+            <g color="var(--mid)">
+              <use href="#grove" transform="translate(493 161) scale(.48)"/>
+              <use href="#grove" transform="translate(512 155) scale(.78)"/>
+              <use href="#grove" transform="translate(540 149) scale(1.12)"/>
+              <use href="#pine" transform="translate(586 148) scale(1.5)"/>
+              <use href="#grove" transform="translate(229 168) scale(.35)"/>
+            </g>
+            <path fill="var(--bank)" d="M0 143Q66 163 108 179T216 197Q281 202 315 216L208 218 249 226H0Z"/>
+            <g color="var(--bank)">
+              <use href="#grove" transform="translate(29 181) scale(1.42)"/>
+              <use href="#pine" transform="translate(12 176) scale(1.98)"/>
+              <use href="#grove" transform="translate(88 191) scale(1.1)"/>
+              <use href="#grove" transform="translate(202 203) scale(.88)"/>
+              <use href="#grove" transform="translate(239 208) scale(.56)"/>
+            </g>
+            <g transform="translate(138 155)">
+              <path d="M41 14V1h7v13" fill="var(--front)"/>
+              <path d="M45 0c1-9 19-6 19-16s21-5 21-17" stroke="#fff3df" opacity=".65" stroke-width="3" stroke-linecap="round"/>
+              <path d="M0 24L19 3l20 21v22H0Z" fill="#ffdfb8"/>
+              <path d="M38 22h30v24H38z" fill="var(--mid)"/>
+              <path d="M-7 27L17 0h34l25 27H35L17 7 0 27Z" fill="var(--front)"/>
+              <path d="M13 46V29h9v17" fill="var(--bank)"/>
+              <path d="M43 31h7v8h-7zM56 31h7v8h-7z" fill="#ffea9d"/>
+            </g>
+            <path fill="var(--front)" d="M0 174Q73 195 111 224T275 269Q326 276 365 298Q443 283 499 248T600 183V310H0Z"/>
+            <g color="var(--front)">
+              <use href="#grove" transform="translate(-12 227) scale(1.45)"/>
+              <use href="#pine" transform="translate(97 244) scale(1.15)"/>
+              <use href="#pine" transform="translate(125 249) scale(.72)"/>
+              <use href="#grove" transform="translate(513 256) scale(1.44)"/>
+              <use href="#pine" transform="translate(583 233) scale(2.32)"/>
+              <use href="#grove" transform="translate(459 272) scale(.95)"/>
+            </g>
+            <path fill="var(--mid)" opacity=".48" d="M0 265Q86 230 203 284L261 310H0ZM600 255Q553 258 463 310H600Z"/>
+          </svg>
+
           <div class="card-top">
-            <div class="icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg></div>
-            <div class="go" aria-hidden="true">↗</div>
+            <svg class="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>
+              <path d="m6 9 2 .35M6 13l2 .35m8-4L18 9m-2 4.35 2-.35"/>
+            </svg>
+            <span class="go"><svg aria-hidden="true"><use href="#out"/></svg></span>
           </div>
-          <div class="card-body">
-            <h3><span class="name">博客</span> <span class="tag">Blog</span></h3>
-            <p>读读我的日常随笔和收藏。</p>
-          </div>
+          <div class="copy"><h3>博客</h3><p>日常随笔、灵感与收藏</p></div>
         </a>
 
-        <a class="card card-tree" href="https://tree.jasenon.top/">
+        <a class="card tree" href="https://tree.jasenon.top/">
+          <svg class="constellation" viewBox="0 0 260 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="garland" x2="1" y2=".3">
+                <stop stop-color="#ffda99"/><stop offset=".46" stop-color="#fff5d6"/><stop offset="1" stop-color="#ffc2e2"/>
+              </linearGradient>
+              <radialGradient id="halo">
+                <stop stop-color="#ffda95" stop-opacity=".66"/><stop offset="1" stop-color="#ffd5a1" stop-opacity="0"/>
+              </radialGradient>
+              <path id="ribbon" d="M131 34C99 53 108 64 137 62S162 41 132 53 68 98 126 96 184 67 146 76 34 139 113 137 208 98 159 107 6 185 104 184 229 134 171 148 94 178 71 200"/>
+            </defs>
+            <g id="stardust"></g>
+            <use href="#ribbon" stroke="#fcc2e7" stroke-width="9" fill="none" opacity=".45" style="filter:blur(5px)"/>
+            <use href="#ribbon" stroke="url(#garland)" stroke-width="1.6" fill="none"/>
+            <g id="lights"></g>
+            <circle cx="132" cy="32" r="29" fill="url(#halo)"/>
+            <use href="#spark" fill="#fff6ba" transform="translate(132 32) scale(1.35)"/>
+          </svg>
           <div class="card-top">
-            <div class="icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L6 10H9L4 16H7L4 19H20L17 16H20L15 10H18ZM12 19V22M20 3V7M18 5H22"/></svg></div>
-            <div class="go" aria-hidden="true">↗</div>
+            <svg class="stars" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+              <use href="#spark" transform="translate(15 22) scale(1.45)"/>
+              <use href="#spark" transform="translate(31 9) scale(.72)"/>
+              <use href="#spark" transform="translate(33 31) scale(.47)"/>
+            </svg>
+            <span class="go"><svg aria-hidden="true"><use href="#out"/></svg></span>
           </div>
-          <div class="card-body">
-            <h3><span class="name">星河圣诞树</span> <span class="tag">WebGL</span></h3>
-            <p>拖动旋转，看看星光汇成的树。</p>
-          </div>
+          <div class="copy"><h3>星河圣诞树</h3><p>旋转探索 3D 星光世界</p></div>
         </a>
 
-        <a class="card card-github" href="https://github.com/JINCAI395">
+        <a class="card github" href="https://github.com/JINCAI395">
+          <svg class="pixels" viewBox="0 0 240 180" aria-hidden="true"></svg>
           <div class="card-top">
-            <div class="icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7L1 12L6 17M18 7L23 12L18 17M14 4L10 20"/></svg></div>
-            <div class="go" aria-hidden="true">↗</div>
+            <svg class="octocat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.77-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.38.81 1.11.81 2.24v3.28c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/>
+            </svg>
+            <span class="go"><svg aria-hidden="true"><use href="#out"/></svg></span>
           </div>
-          <div class="card-body">
-            <h3><span class="name">GitHub</span> <span class="tag">Code</span></h3>
-            <p>浏览我的开源项目和源代码。</p>
-          </div>
+          <div class="copy"><h3>GitHub</h3><p>我的代码与开源项目</p></div>
         </a>
       </div>
     </main>
-
     <footer>© 2026 Jasenon · Made with care</footer>
   </div>
 
@@ -465,13 +567,61 @@
 
   <script type="module">
     // ---------- 深浅主题 ----------
+    // Decorative SVGs are drawn once, with a repeatable distribution.
+    function decorate(){
+      let seed = 25;
+      const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const dust = document.querySelector("#stardust");
+      const lights = document.querySelector("#lights");
+      const ribbon = document.querySelector("#ribbon");
+      const pixels = document.querySelector(".pixels");
+      function draw(parent, tag, attrs){
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+        parent.appendChild(el);
+      }
+      for(let i=0;i<105;i++){
+        const x = rand()*258, y = rand()*220;
+        if(i%12===0) draw(dust,"use",{href:"#spark",transform:"translate("+x+" "+y+") scale(.42)",fill:"#ffe6bd"});
+        else draw(dust,"circle",{cx:x,cy:y,r:.4+rand(),opacity:.35+rand()*.65,fill:"white"});
+      }
+      const length = ribbon.getTotalLength();
+      for(let i=0;i<245;i++){
+        const pt = ribbon.getPointAtLength(rand()*length);
+        const spread = i%3 ? 26 : 4;
+        draw(lights,"circle",{cx:pt.x+(rand()-.5)*spread,cy:pt.y+(rand()-.5)*spread,
+          r:i%9 ? .4+rand() : 2,fill:["#ffe1af","#ffb4dd","#fff","#bdadff"][i%4]});
+      }
+      for(let i=0;i<12;i++) for(let j=0;j<9;j++){
+        const fade = Math.min(1,i/6,j/4);
+        if(!fade) continue;
+        draw(pixels,"rect",{x:i*20,y:j*20,width:16,height:16,rx:4,opacity:(.1+rand()**2*.86)*fade});
+      }
+    }
+    decorate();
+
+    function updateClock(){
+      const date = new Date();
+      const m = date.getMinutes(), h = date.getHours();
+      const pad = v => String(v).padStart(2,"0");
+      const now = document.getElementById("now");
+      now.dateTime = date.toISOString();
+      const digits = document.createElement("strong");
+      digits.textContent = pad(h) + ":" + pad(m);
+      now.replaceChildren(digits,date.toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"short"}));
+      document.getElementById("minute").setAttribute("transform","rotate("+ m*6 +" 50 50)");
+      document.getElementById("hour").setAttribute("transform","rotate("+ (h*30+m/2) +" 50 50)");
+      setTimeout(updateClock,60000-date.getSeconds()*1000-date.getMilliseconds());
+    }
+    updateClock();
+
     const THEME_KEY = "navTheme";
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
     let mode = localStorage.getItem(THEME_KEY) || "auto";
     const isDark = () => document.documentElement.classList.contains("force-dark");
 
     function applyTheme(){
-      const dark = mode === "auto" ? systemDark : mode === "dark";
+      const dark = mode === "auto" ? systemTheme.matches : mode === "dark";
       document.documentElement.style.colorScheme = dark ? "dark" : "light";
       document.documentElement.classList.toggle("force-dark", dark);
       document.documentElement.classList.toggle("force-light", !dark);
@@ -485,6 +635,12 @@
       if (engine && document.getElementById("colorPanel").classList.contains("open")) renderStyleGrid();
     });
     applyTheme();
+    systemTheme.addEventListener("change", () => {
+      if(mode !== "auto") return;
+      applyTheme();
+      applyScheme();
+      if(panel.classList.contains("open")) renderStyleGrid();
+    });
 
     // ---------- 调色（Material 3 动态配色，与博客同引擎） ----------
     const PREFS_KEY = "navColorPrefs";
@@ -494,8 +650,6 @@
       ["expressive", "Expressive"], ["rainbow", "Rainbow"], ["fruitSalad", "Fruit Salad"],
       ["monochrome", "Monochrome"], ["neutral", "Neutral"], ["fidelity", "Fidelity"],
     ];
-    // 各站点相对主色相的偏移：拖动滑块时整套配色一起转，站点之间仍可区分
-    const CARD_OFFSETS = { blog: 0, tree: -173 };
     const PAGE_ROLES = ["primary","onPrimary","primaryContainer","onPrimaryContainer","secondary","onSecondaryContainer","secondaryContainer","tertiary","tertiaryContainer","surface","surfaceContainerLowest","surfaceContainerLow","onSurface","onSurfaceVariant","outlineVariant"];
     const kebab = (s) => s.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 
@@ -549,22 +703,10 @@
       const page = resolve(prefs.hue, dark, prefs.style, prefs.spec);
       for (const role of PAGE_ROLES) if (page[role]) root.setProperty("--" + kebab(role), page[role]);
 
-      for (const [name, off] of Object.entries(CARD_OFFSETS)) {
-        const c = resolve(prefs.hue + off, dark, prefs.style, prefs.spec);
-        if (!c.primary) continue;
-        root.setProperty(`--c-${name}-accent`, c.primary);
-        root.setProperty(`--c-${name}-on-accent`, c.onPrimary);
-        root.setProperty(`--c-${name}-container`, c.primaryContainer);
-        root.setProperty(`--c-${name}-on-container`, c.onPrimaryContainer);
-      }
-      // GitHub 卡片始终用中性灰，不随色相跑偏
-      const g = resolve(prefs.hue, dark, "neutral", prefs.spec);
-      if (g.primary) {
-        root.setProperty("--c-github-accent", g.primary);
-        root.setProperty("--c-github-on-accent", g.onPrimary);
-        root.setProperty("--c-github-container", g.primaryContainer);
-        root.setProperty("--c-github-on-container", g.onPrimaryContainer);
-      }
+      // Keep the original sunset for the default theme and tint it with custom hues.
+      const shift = prefs.hue - DEFAULTS.hue;
+      const tint = prefs.style === "monochrome" ? "grayscale(1)" : shift ? "hue-rotate(" + shift + "deg)" : "none";
+      root.setProperty("--scene-filter",tint);
       syncPanel();
     }
 
@@ -632,6 +774,7 @@
       panel.classList.add("open");
       document.body.classList.add("panel-open");
       paletteToggle.setAttribute("aria-expanded", "true");
+      hueSlider.focus({preventScroll:true});
       renderStyleGrid(); // 先渲染占位，引擎到达后重绘真实色卡
       syncPanel();
       loadEngine().then(() => {
@@ -655,7 +798,12 @@
       if (panel.contains(e.target) || e.target.closest(".actions")) return;
       closePanel();
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel.classList.contains("open")) {
+        closePanel();
+        paletteToggle.focus();
+      }
+    });
 
     hueSlider.addEventListener("input", () => {
       prefs.hue = Number(hueSlider.value);
@@ -684,7 +832,7 @@
     if (isDirty()) {
       loadEngine().then(applyScheme).catch(() => {});
     } else {
-      requestIdleCallback?.(() => loadEngine().then(() => { applyScheme(); }).catch(() => {}));
+      window.requestIdleCallback?.(() => loadEngine().then(() => { applyScheme(); }).catch(() => {}));
     }
     syncPanel();
   </script>
